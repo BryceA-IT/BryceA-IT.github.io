@@ -288,14 +288,22 @@ This part uses SQL statements for all the database steps. They give the same res
 !!! warning "Do not use root for WordPress"
     Root controls every database on the server. If an attacker gets the password from `wp-config.php`, an account with rights to one schema limits the damage.
 
-Replace `replace-with-a-strong-password` with a strong, unique password. Do not use the characters `'` or `\` in it. Then run all the statements in the SQL editor of the connection.
+1. Open an SQL editor tab in the connection and copy these statements into it.
 
-```sql title="Create the database and the account"
-CREATE DATABASE IF NOT EXISTS wordpress CHARACTER SET utf8mb4;
-CREATE USER IF NOT EXISTS 'wp_user'@'localhost' IDENTIFIED BY 'replace-with-a-strong-password';
-REVOKE ALL PRIVILEGES, GRANT OPTION FROM 'wp_user'@'localhost';
-GRANT ALL PRIVILEGES ON wordpress.* TO 'wp_user'@'localhost';
-```
+    ```sql title="Create the database and the account"
+    CREATE DATABASE IF NOT EXISTS wordpress CHARACTER SET utf8mb4;
+    CREATE USER IF NOT EXISTS 'wp_user'@'localhost' IDENTIFIED BY 'replace-with-a-strong-password';
+    REVOKE ALL PRIVILEGES, GRANT OPTION FROM 'wp_user'@'localhost';
+    GRANT ALL PRIVILEGES ON wordpress.* TO 'wp_user'@'localhost';
+    ```
+
+2. Replace `replace-with-a-strong-password` with a strong, unique password. Do not use the characters `'` or `\` in it.
+3. Select **Run**, or press ++ctrl+enter++, to run all the statements.
+
+    <figure markdown="span">
+    ![SQL editor in MySQL Workbench with the Run menu open and Run Script at the top](../assets/images/wordpress/29-workbench-run-script.png){ loading=lazy }
+    <figcaption>Run Script runs all the statements. Run Current Statement runs only the statement at the cursor.</figcaption>
+    </figure>
 
 | Statement | Purpose |
 | --- | --- |
@@ -309,7 +317,7 @@ GRANT ALL PRIVILEGES ON wordpress.* TO 'wp_user'@'localhost';
 
 ### Check the result
 
-Run these statements.
+Replace the text in the SQL editor with these statements, then select **Run** again.
 
 ```sql title="Check the database and the account"
 SHOW CREATE DATABASE wordpress;
@@ -328,35 +336,35 @@ SHOW GRANTS FOR 'wp_user'@'localhost';
 1. Extract the PHP Zip file into a new folder, `C:\php`. Make sure that `php-cgi.exe` is directly in that folder.
 
     <figure markdown="span">
-    ![Local disk C with the php folder selected](../assets/images/wordpress/29-php-folder.png){ loading=lazy }
+    ![Local disk C with the php folder selected](../assets/images/wordpress/30-php-folder.png){ loading=lazy }
     <figcaption>The php folder is at the root of drive C.</figcaption>
     </figure>
 
 2. Press ++win+r++, enter `systempropertiesadvanced`, and select **OK**.
 
     <figure markdown="span">
-    ![Run window with the command systempropertiesadvanced](../assets/images/wordpress/30-run-dialog.png){ loading=lazy }
+    ![Run window with the command systempropertiesadvanced](../assets/images/wordpress/31-run-dialog.png){ loading=lazy }
     <figcaption>This command opens the Advanced tab of System Properties.</figcaption>
     </figure>
 
 3. Select **Environment Variables**.
 
     <figure markdown="span">
-    ![Advanced tab of System Properties with the Environment Variables button](../assets/images/wordpress/31-system-properties.png){ loading=lazy }
+    ![Advanced tab of System Properties with the Environment Variables button](../assets/images/wordpress/32-system-properties.png){ loading=lazy }
     <figcaption>The button is at the bottom of the tab.</figcaption>
     </figure>
 
 4. Under **System variables**, select **Path**, then **Edit**.
 
     <figure markdown="span">
-    ![Environment Variables window with Path selected under System variables](../assets/images/wordpress/32-environment-variables.png){ loading=lazy }
+    ![Environment Variables window with Path selected under System variables](../assets/images/wordpress/33-environment-variables.png){ loading=lazy }
     <figcaption>Use the lower list. The upper list applies only to the current user.</figcaption>
     </figure>
 
 5. Select **New** and enter `C:\php`. Select **OK** in each of the three windows.
 
     <figure markdown="span">
-    ![Edit environment variable window with c:\php as the last entry](../assets/images/wordpress/33-path-entry.png){ loading=lazy }
+    ![Edit environment variable window with c:\php as the last entry](../assets/images/wordpress/34-path-entry.png){ loading=lazy }
     <figcaption>Windows can now find the PHP programs from any folder.</figcaption>
     </figure>
 
@@ -365,19 +373,19 @@ SHOW GRANTS FOR 'wp_user'@'localhost';
 1. In `C:\php`, copy `php.ini-production` and name the copy `php.ini`.
 
     <figure markdown="span">
-    ![The php folder with the file php.ini-production selected](../assets/images/wordpress/34-php-ini-production.png){ loading=lazy }
+    ![The php folder with the file php.ini-production selected](../assets/images/wordpress/35-php-ini-production.png){ loading=lazy }
     <figcaption>PHP supplies php.ini-production as a template.</figcaption>
     </figure>
 
     <figure markdown="span">
-    ![The php folder with the new php configuration settings file selected](../assets/images/wordpress/35-php-ini-copy.png){ loading=lazy }
+    ![The php folder with the new php configuration settings file selected](../assets/images/wordpress/36-php-ini-copy.png){ loading=lazy }
     <figcaption>The copy shows as php with the type Configuration settings, because Windows hides the file extension.</figcaption>
     </figure>
 
 2. Create the folder `C:\php\tmp`. PHP keeps uploads there until WordPress moves them.
 
     <figure markdown="span">
-    ![The php folder with the new tmp folder selected](../assets/images/wordpress/36-php-tmp-folder.png){ loading=lazy }
+    ![The php folder with the new tmp folder selected](../assets/images/wordpress/37-php-tmp-folder.png){ loading=lazy }
     <figcaption>The tmp folder is outside the public site.</figcaption>
     </figure>
 
@@ -421,7 +429,7 @@ SHOW GRANTS FOR 'wp_user'@'localhost';
     `php --ini` must show `C:\php\php.ini` as the loaded file. `php -m` must list `mysqli`, and there must be no startup warnings.
 
     <figure markdown="span">
-    ![PowerShell output of php -v, php --ini, and php -m with PHP 8.6.1 and the loaded modules](../assets/images/wordpress/37-php-cli-test.png){ loading=lazy }
+    ![PowerShell output of php -v, php --ini, and php -m with PHP 8.6.1 and the loaded modules](../assets/images/wordpress/38-php-cli-test.png){ loading=lazy }
     <figcaption>PHP 8.6.1 loads C:\php\php.ini, and the module list contains mysqli.</figcaption>
     </figure>
 
@@ -441,7 +449,7 @@ SHOW GRANTS FOR 'wp_user'@'localhost';
 1. In **Server Manager**, select **Tools**, then **Internet Information Services (IIS) Manager**.
 
     <figure markdown="span">
-    ![Tools menu in Server Manager with Internet Information Services (IIS) Manager selected](../assets/images/wordpress/38-tools-menu.png){ loading=lazy }
+    ![Tools menu in Server Manager with Internet Information Services (IIS) Manager selected](../assets/images/wordpress/39-tools-menu.png){ loading=lazy }
     <figcaption>The Tools menu is at the top right of Server Manager.</figcaption>
     </figure>
 
@@ -449,7 +457,7 @@ SHOW GRANTS FOR 'wp_user'@'localhost';
 3. Open **Handler Mappings**. In the **Actions** panel, select **Add Module Mapping**.
 
     <figure markdown="span">
-    ![IIS Manager features for the server with Handler Mappings selected](../assets/images/wordpress/39-handler-mappings.png){ loading=lazy }
+    ![IIS Manager features for the server with Handler Mappings selected](../assets/images/wordpress/40-handler-mappings.png){ loading=lazy }
     <figcaption>Make sure that the server name is selected on the left, not a site.</figcaption>
     </figure>
 
@@ -463,21 +471,21 @@ SHOW GRANTS FOR 'wp_user'@'localhost';
     | Name | `PHP-FastCGI` |
 
     <figure markdown="span">
-    ![Add Module Mapping window with the PHP FastCGI values](../assets/images/wordpress/40-add-module-mapping.png){ loading=lazy }
+    ![Add Module Mapping window with the PHP FastCGI values](../assets/images/wordpress/41-add-module-mapping.png){ loading=lazy }
     <figcaption>The four values are complete. Do not select OK before the next step.</figcaption>
     </figure>
 
 5. Select **Request Restrictions**. Select **Invoke handler only if request is mapped to**, select **File or folder**, then select **OK**.
 
     <figure markdown="span">
-    ![Request Restrictions window with File or folder selected](../assets/images/wordpress/41-request-restrictions.png){ loading=lazy }
+    ![Request Restrictions window with File or folder selected](../assets/images/wordpress/42-request-restrictions.png){ loading=lazy }
     <figcaption>IIS sends a request to PHP only if the file or folder exists.</figcaption>
     </figure>
 
 6. Select **OK**. When IIS asks if you want to create a FastCGI application, select **Yes**.
 
     <figure markdown="span">
-    ![Message that asks to create a FastCGI application for the executable](../assets/images/wordpress/42-create-fastcgi-application.png){ loading=lazy }
+    ![Message that asks to create a FastCGI application for the executable](../assets/images/wordpress/43-create-fastcgi-application.png){ loading=lazy }
     <figcaption>Yes adds php-cgi.exe to the FastCGI applications.</figcaption>
     </figure>
 
@@ -486,14 +494,14 @@ SHOW GRANTS FOR 'wp_user'@'localhost';
 1. Select the server name again and open **Default Document**.
 
     <figure markdown="span">
-    ![IIS Manager features for the server with Default Document selected](../assets/images/wordpress/43-default-document.png){ loading=lazy }
+    ![IIS Manager features for the server with Default Document selected](../assets/images/wordpress/44-default-document.png){ loading=lazy }
     <figcaption>Default Document is in the IIS section.</figcaption>
     </figure>
 
 2. Select **Add**, enter `index.php`, and select **OK**.
 
     <figure markdown="span">
-    ![Add Default Document window with the name index.php](../assets/images/wordpress/44-add-default-document.png){ loading=lazy }
+    ![Add Default Document window with the name index.php](../assets/images/wordpress/45-add-default-document.png){ loading=lazy }
     <figcaption>The Add command is in the Actions panel on the right.</figcaption>
     </figure>
 
@@ -507,14 +515,14 @@ SHOW GRANTS FOR 'wp_user'@'localhost';
     ```
 
     <figure markdown="span">
-    ![PowerShell output of iisreset and the Set-Content command](../assets/images/wordpress/45-test-page-commands.png){ loading=lazy }
+    ![PowerShell output of iisreset and the Set-Content command](../assets/images/wordpress/46-test-page-commands.png){ loading=lazy }
     <figcaption>IIS restarted, and the test page is in the root of the default site.</figcaption>
     </figure>
 
 2. Go to `http://localhost/test.php`. The PHP information page opens. **Server API** must show `CGI/FastCGI`.
 
     <figure markdown="span">
-    ![PHP information page for PHP 8.6.1 with Server API CGI/FastCGI](../assets/images/wordpress/46-phpinfo.png){ loading=lazy }
+    ![PHP information page for PHP 8.6.1 with Server API CGI/FastCGI](../assets/images/wordpress/47-phpinfo.png){ loading=lazy }
     <figcaption>PHP operates through FastCGI and uses C:\php\php.ini.</figcaption>
     </figure>
 
@@ -525,7 +533,7 @@ SHOW GRANTS FOR 'wp_user'@'localhost';
     ```
 
     <figure markdown="span">
-    ![PowerShell window after the Remove-Item command](../assets/images/wordpress/47-remove-test-page.png){ loading=lazy }
+    ![PowerShell window after the Remove-Item command](../assets/images/wordpress/48-remove-test-page.png){ loading=lazy }
     <figcaption>The command shows no output when it is successful.</figcaption>
     </figure>
 
@@ -536,19 +544,19 @@ SHOW GRANTS FOR 'wp_user'@'localhost';
 1. Extract the WordPress Zip file into `C:\inetpub\wwwroot`.
 
     <figure markdown="span">
-    ![Extract Compressed Folders window with the destination C:\inetpub\wwwroot](../assets/images/wordpress/48-extract-wordpress.png){ loading=lazy }
+    ![Extract Compressed Folders window with the destination C:\inetpub\wwwroot](../assets/images/wordpress/49-extract-wordpress.png){ loading=lazy }
     <figcaption>Remove the folder name that Windows adds to the end of the path.</figcaption>
     </figure>
 
 2. The Zip file contains a `wordpress` folder, so the result is `C:\inetpub\wwwroot\wordpress`. Make sure that `wp-login.php` is directly in that folder.
 
     <figure markdown="span">
-    ![The wwwroot folder with the new wordpress folder](../assets/images/wordpress/49-wwwroot-folder.png){ loading=lazy }
+    ![The wwwroot folder with the new wordpress folder](../assets/images/wordpress/50-wwwroot-folder.png){ loading=lazy }
     <figcaption>The wordpress folder is adjacent to the default IIS files.</figcaption>
     </figure>
 
     <figure markdown="span">
-    ![The wordpress folder with the file wp-login.php selected](../assets/images/wordpress/50-wp-login-file.png){ loading=lazy }
+    ![The wordpress folder with the file wp-login.php selected](../assets/images/wordpress/51-wp-login-file.png){ loading=lazy }
     <figcaption>wp-login.php is directly in the wordpress folder. Later parts of this guide create wp-config.php and web.config.</figcaption>
     </figure>
 
@@ -558,7 +566,7 @@ SHOW GRANTS FOR 'wp_user'@'localhost';
 2. Right-click **Sites** and select **Add Website**.
 
     <figure markdown="span">
-    ![Shortcut menu of Sites in IIS Manager with Add Website selected](../assets/images/wordpress/51-add-website-menu.png){ loading=lazy }
+    ![Shortcut menu of Sites in IIS Manager with Add Website selected](../assets/images/wordpress/52-add-website-menu.png){ loading=lazy }
     <figcaption>The Add Website command is in the shortcut menu of Sites.</figcaption>
     </figure>
 
@@ -573,38 +581,38 @@ SHOW GRANTS FOR 'wp_user'@'localhost';
     | Host name | Empty, or the DNS name of the site |
 
     <figure markdown="span">
-    ![Add Website window with the values for the WordPress site](../assets/images/wordpress/52-add-website.png){ loading=lazy }
+    ![Add Website window with the values for the WordPress site](../assets/images/wordpress/53-add-website.png){ loading=lazy }
     <figcaption>IIS sets the application pool name when you enter the site name.</figcaption>
     </figure>
 
 4. Select **Application Pools**, then open the `WordPress` pool. Set **.NET CLR version** to **No Managed Code**.
 
     <figure markdown="span">
-    ![Application Pools list with the WordPress pool selected](../assets/images/wordpress/53-application-pools.png){ loading=lazy }
+    ![Application Pools list with the WordPress pool selected](../assets/images/wordpress/54-application-pools.png){ loading=lazy }
     <figcaption>IIS created the WordPress pool with the site.</figcaption>
     </figure>
 
     <figure markdown="span">
-    ![Edit Application Pool window with No Managed Code selected](../assets/images/wordpress/54-edit-application-pool.png){ loading=lazy }
+    ![Edit Application Pool window with No Managed Code selected](../assets/images/wordpress/55-edit-application-pool.png){ loading=lazy }
     <figcaption>PHP does not use the .NET runtime.</figcaption>
     </figure>
 
 5. Select the **WordPress** site and open **Authentication**.
 
     <figure markdown="span">
-    ![IIS Manager with the WordPress site and the Authentication feature selected](../assets/images/wordpress/55-site-authentication.png){ loading=lazy }
+    ![IIS Manager with the WordPress site and the Authentication feature selected](../assets/images/wordpress/56-site-authentication.png){ loading=lazy }
     <figcaption>Select the site here, not the server.</figcaption>
     </figure>
 
 6. Select **Anonymous Authentication**, then **Edit** in the **Actions** panel. Select **Application pool identity**, then **OK**.
 
     <figure markdown="span">
-    ![Authentication list with Anonymous Authentication enabled](../assets/images/wordpress/56-anonymous-authentication.png){ loading=lazy }
+    ![Authentication list with Anonymous Authentication enabled](../assets/images/wordpress/57-anonymous-authentication.png){ loading=lazy }
     <figcaption>Anonymous Authentication is on by default.</figcaption>
     </figure>
 
     <figure markdown="span">
-    ![Edit Anonymous Authentication Credentials window with Application pool identity selected](../assets/images/wordpress/57-application-pool-identity.png){ loading=lazy }
+    ![Edit Anonymous Authentication Credentials window with Application pool identity selected](../assets/images/wordpress/58-application-pool-identity.png){ loading=lazy }
     <figcaption>This setting replaces the default IUSR account.</figcaption>
     </figure>
 
@@ -618,7 +626,7 @@ icacls "C:\php\tmp" /grant "IIS AppPool\WordPress:(OI)(CI)M"
 ```
 
 <figure markdown="span">
-![PowerShell output of the two icacls commands with no failures](../assets/images/wordpress/58-file-permissions.png){ loading=lazy }
+![PowerShell output of the two icacls commands with no failures](../assets/images/wordpress/59-file-permissions.png){ loading=lazy }
 <figcaption>Each command must show "Failed processing 0 files".</figcaption>
 </figure>
 
@@ -633,7 +641,7 @@ icacls "C:\php\tmp" /grant "IIS AppPool\WordPress:(OI)(CI)M"
 2. Select a language, then select **Continue**.
 
     <figure markdown="span">
-    ![WordPress language page with English (United States) selected](../assets/images/wordpress/59-wp-language.png){ loading=lazy }
+    ![WordPress language page with English (United States) selected](../assets/images/wordpress/60-wp-language.png){ loading=lazy }
     <figcaption>WordPress opens this page because wp-config.php does not exist yet.</figcaption>
     </figure>
 
@@ -649,28 +657,28 @@ icacls "C:\php\tmp" /grant "IIS AppPool\WordPress:(OI)(CI)M"
     | Table Prefix | `wp_` |
 
     <figure markdown="span">
-    ![WordPress database page with the values for the wordpress schema](../assets/images/wordpress/60-wp-database.png){ loading=lazy }
+    ![WordPress database page with the values for the wordpress schema](../assets/images/wordpress/61-wp-database.png){ loading=lazy }
     <figcaption>Use the wp_user account, not root.</figcaption>
     </figure>
 
 5. Select **Run the installation**. WordPress creates `wp-config.php` with unique security keys.
 
     <figure markdown="span">
-    ![WordPress page that confirms the database connection with the Run the installation button](../assets/images/wordpress/61-wp-run-installation.png){ loading=lazy }
+    ![WordPress page that confirms the database connection with the Run the installation button](../assets/images/wordpress/62-wp-run-installation.png){ loading=lazy }
     <figcaption>This page confirms that WordPress can connect to MySQL.</figcaption>
     </figure>
 
 6. Enter the site title, an administrator user name, a strong password, and an email address. Do not use `admin` as the user name.
 
     <figure markdown="span">
-    ![WordPress site information page with the site title, user name, and password fields](../assets/images/wordpress/62-wp-site-information.png){ loading=lazy }
+    ![WordPress site information page with the site title, user name, and password fields](../assets/images/wordpress/63-wp-site-information.png){ loading=lazy }
     <figcaption>For a lab, select the option that discourages search engines. For a public site, keep it clear.</figcaption>
     </figure>
 
 7. Select **Install WordPress**, then log in at `/wp-admin`.
 
     <figure markdown="span">
-    ![WordPress login page](../assets/images/wordpress/63-wp-login.png){ loading=lazy }
+    ![WordPress login page](../assets/images/wordpress/64-wp-login.png){ loading=lazy }
     <figcaption>Log in with the administrator account from step 6.</figcaption>
     </figure>
 
@@ -681,19 +689,19 @@ Permalinks give posts readable addresses, for example `/sample-post/`. IIS needs
 1. Run the URL Rewrite installer from part 1, then close and open IIS Manager again.
 
     <figure markdown="span">
-    ![License page of the IIS URL Rewrite Module 2 installer](../assets/images/wordpress/64-url-rewrite-license.png){ loading=lazy }
+    ![License page of the IIS URL Rewrite Module 2 installer](../assets/images/wordpress/65-url-rewrite-license.png){ loading=lazy }
     <figcaption>Accept the license terms, then select Install.</figcaption>
     </figure>
 
     <figure markdown="span">
-    ![Last page of the IIS URL Rewrite Module 2 installer](../assets/images/wordpress/65-url-rewrite-complete.png){ loading=lazy }
+    ![Last page of the IIS URL Rewrite Module 2 installer](../assets/images/wordpress/66-url-rewrite-complete.png){ loading=lazy }
     <figcaption>Select Finish to close the installer.</figcaption>
     </figure>
 
 2. In WordPress, go to **Settings → Permalinks**. Select **Post name**, then **Save Changes**.
 
     <figure markdown="span">
-    ![WordPress Permalinks page with Post name selected](../assets/images/wordpress/66-permalinks.png){ loading=lazy }
+    ![WordPress Permalinks page with Post name selected](../assets/images/wordpress/67-permalinks.png){ loading=lazy }
     <figcaption>Post name uses the structure /%postname%/.</figcaption>
     </figure>
 
@@ -743,7 +751,7 @@ Visitors can request files from the uploads folder, so PHP must not run there. C
 ```
 
 <figure markdown="span">
-![The uploads folder with the web.config file](../assets/images/wordpress/67-uploads-web-config.png){ loading=lazy }
+![The uploads folder with the web.config file](../assets/images/wordpress/68-uploads-web-config.png){ loading=lazy }
 <figcaption>The web.config file is directly in the uploads folder and applies to all its subfolders.</figcaption>
 </figure>
 
@@ -756,7 +764,7 @@ Visitors can request files from the uploads folder, so PHP must not run there. C
     ```
 
     <figure markdown="span">
-    ![wp-config.php with the DISALLOW_FILE_EDIT line above the stop editing comment](../assets/images/wordpress/68-wp-config-line.png){ loading=lazy }
+    ![wp-config.php with the DISALLOW_FILE_EDIT line above the stop editing comment](../assets/images/wordpress/69-wp-config-line.png){ loading=lazy }
     <figcaption>The new line is between the two comments.</figcaption>
     </figure>
 
@@ -767,7 +775,7 @@ Visitors can request files from the uploads folder, so PHP must not run there. C
     ```
 
     <figure markdown="span">
-    ![PowerShell output of the icacls command for wp-config.php with no failures](../assets/images/wordpress/69-wp-config-permissions.png){ loading=lazy }
+    ![PowerShell output of the icacls command for wp-config.php with no failures](../assets/images/wordpress/70-wp-config-permissions.png){ loading=lazy }
     <figcaption>The application pool can now read the file but not change it.</figcaption>
     </figure>
 
@@ -802,17 +810,17 @@ Visitors can request files from the uploads folder, so PHP must not run there. C
 | Connect to port 3306 from a different computer | The connection fails. |
 
 <figure markdown="span">
-![Site Health page with the status Good and six recommended improvements](../assets/images/wordpress/70-site-health.png){ loading=lazy }
+![Site Health page with the status Good and six recommended improvements](../assets/images/wordpress/71-site-health.png){ loading=lazy }
 <figcaption>Site Health shows no critical issues. One recommendation is for HTTPS, which is not part of this build.</figcaption>
 </figure>
 
 <figure markdown="span">
-![Upload Media page with the message that the file type of wp-activate.php is not allowed](../assets/images/wordpress/71-php-upload-refused.png){ loading=lazy }
+![Upload Media page with the message that the file type of wp-activate.php is not allowed](../assets/images/wordpress/72-php-upload-refused.png){ loading=lazy }
 <figcaption>WordPress refuses a .php file. The 20 MB limit agrees with the value in php.ini.</figcaption>
 </figure>
 
 <figure markdown="span">
-![IIS error 404.7 for the address of wp-activate.php in the uploads folder](../assets/images/wordpress/72-php-request-blocked.png){ loading=lazy }
+![IIS error 404.7 for the address of wp-activate.php in the uploads folder](../assets/images/wordpress/73-php-request-blocked.png){ loading=lazy }
 <figcaption>The web.config file in the uploads folder blocks the .php file. For this test, copy a .php file into the folder, then delete it.</figcaption>
 </figure>
 
