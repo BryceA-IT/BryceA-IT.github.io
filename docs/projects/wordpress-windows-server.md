@@ -770,7 +770,7 @@ Visitors can request files from the uploads folder, so PHP must not run there. C
 | Upload an image in **Media** | The image shows in the library. |
 | Open a post at its permalink | The post opens without a 404 error. |
 | Upload a `.php` file in **Media** | WordPress refuses the file type. |
-| Request a `.php` file in `/wp-content/uploads/` | IIS returns a 404 error. |
+| Request a `.php` file in `/wp-content/uploads/` | IIS returns error 404.7. |
 | Request `/test.php` | The site returns a "not found" page. |
 | Connect to port 3306 from a different computer | The connection fails. |
 
@@ -782,6 +782,11 @@ Visitors can request files from the uploads folder, so PHP must not run there. C
 <figure markdown="span">
 ![Upload Media page with the message that the file type of wp-activate.php is not allowed](../assets/images/wordpress/72-php-upload-refused.png){ loading=lazy }
 <figcaption>WordPress refuses a .php file. The 20 MB limit agrees with the value in php.ini.</figcaption>
+</figure>
+
+<figure markdown="span">
+![IIS error 404.7 for the address of wp-activate.php in the uploads folder](../assets/images/wordpress/73-php-request-blocked.png){ loading=lazy }
+<figcaption>The web.config file in the uploads folder blocks the .php file. For this test, copy a .php file into the folder, then delete it.</figcaption>
 </figure>
 
 ## Troubleshooting
