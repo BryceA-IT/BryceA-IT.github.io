@@ -1,4 +1,4 @@
-name: Deploy MkDocs Material
+name: Deploy site
 on:
   push:
     branches:
@@ -30,5 +30,8 @@ jobs:
       - name: Install Dependencies
         run: pip install -r requirements.txt
 
+      - name: Build
+        run: zensical build --clean --strict
+
       - name: Deploy to GitHub Pages
-        run: mkdocs gh-deploy --force
+        run: ghp-import --no-jekyll --push --force --message "Deploy ${GITHUB_SHA}" site

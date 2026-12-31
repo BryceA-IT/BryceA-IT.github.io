@@ -1,0 +1,85 @@
+[project]
+site_name = "Bryce's Homelab"
+site_url = "https://brycea-it.github.io/"
+site_description = "Free-time IT projects by Bryce: WordPress on Windows Server and IIS, an OpenWrt 802.11s mesh, and a Hyper-V lab with OPNsense and Active Directory."
+repo_url = "https://github.com/BryceA-IT/BryceA-IT.github.io"
+repo_name = "BryceA-IT.github.io"
+extra_css = ["assets/stylesheets/extra.css"]
+nav = [
+  { "Home" = "index.md" },
+  { "Projects" = [
+    "projects/index.md",
+    { "WordPress on Windows Server" = "projects/wordpress-windows-server.md" },
+    { "Linksys WHW01 Mesh" = "projects/linksys-whw01-mesh.md" },
+  ] },
+  { "Windows Lab" = [
+    "LAB/Windows/index.md",
+    { "Hyper-V Setup" = "LAB/Windows/HyperV-Environment-Setup.md" },
+    { "OPNsense Installation" = "LAB/Windows/Installing-OPNsense.md" },
+    { "Domain Controller" = "LAB/Windows/Installing-DomainController.md" },
+  ] },
+]
+
+[project.theme]
+language = "en"
+favicon = "assets/favicon.svg"
+font.text = "Schibsted Grotesk"
+font.code = "JetBrains Mono"
+icon.logo = "lucide/server"
+icon.repo = "fontawesome/brands/github"
+features = [
+  "content.code.copy",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.instant.prefetch",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.tabs",
+  "navigation.top",
+  "search.highlight",
+  "toc.follow",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to system preference"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/BryceA-IT"
+name = "BryceA-IT on GitHub"
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.details = {}
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.highlight.anchor_linenums = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.superfences = {}
+zensical.extensions.glightbox = {}
