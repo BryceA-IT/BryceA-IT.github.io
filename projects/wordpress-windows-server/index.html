@@ -1,0 +1,2795 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Technical projects by Bryce in Windows Server, virtualization, networking, and web hosting, with the design and configuration steps for each.">
+      
+      
+      
+        <link rel="canonical" href="https://brycea-it.github.io/projects/wordpress-windows-server/">
+      
+      
+      
+      
+        <link rel="prev" href="../linksys-whw01-mesh/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.svg">
+      <meta name="generator" content="zensical-0.1.8">
+    
+    
+      
+        <title>WordPress on Windows Server - Bryce's Homelab</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.537d608f.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Schibsted+Grotesk:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Schibsted Grotesk";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Bryce&#x27;s Homelab" class="md-header__button md-logo" aria-label="Bryce's Homelab" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><path d="M6 6h.01M6 18h.01"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Bryce's Homelab
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              WordPress on Windows Server
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun-moon" viewBox="0 0 24 24"><path d="M12 2v2M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715M16 12a4 4 0 0 0-4-4M19 5l-1.256 1.256M20 12h2"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/BryceA-IT/BryceA-IT.github.io" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    BryceA-IT.github.io
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  Projects
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Bryce&#x27;s Homelab" class="md-nav__button md-logo" aria-label="Bryce's Homelab" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><path d="M6 6h.01M6 18h.01"/></svg>
+
+    </a>
+    Bryce's Homelab
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/BryceA-IT/BryceA-IT.github.io" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    BryceA-IT.github.io
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Projects
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Projects
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../LAB/Windows/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Windows Lab
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Windows Lab
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../LAB/Windows/HyperV-Environment-Setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Hyper-V Setup
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../LAB/Windows/Installing-OPNsense/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  OPNsense Installation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../LAB/Windows/Installing-DomainController/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Domain Controller
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../linksys-whw01-mesh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Linksys WHW01 Mesh
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  WordPress on Windows Server
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  WordPress on Windows Server
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Prerequisites
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-install-iis" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Install IIS
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-install-the-visual-c-redistributable" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Install the Visual C++ Redistributable
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-install-mysql" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Install MySQL
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Install MySQL">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#install-mysql-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Install MySQL Server
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configure-mysql-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Configure MySQL Server
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#install-mysql-workbench" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Install MySQL Workbench
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-create-the-wordpress-database" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Create the WordPress database
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Create the WordPress database">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#connect-to-mysql" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Connect to MySQL
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#create-the-database-and-the-account" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Create the database and the account
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#check-the-result" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check the result
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-install-php" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. Install PHP
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Install PHP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#extract-the-files-and-set-the-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Extract the files and set the path
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configure-phpini" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Configure php.ini
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-connect-php-to-iis" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7. Connect PHP to IIS
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Connect PHP to IIS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#add-the-handler-mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Add the handler mapping
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add-the-default-document" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Add the default document
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-php" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Test PHP
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-deploy-wordpress" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        8. Deploy WordPress
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Deploy WordPress">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#copy-the-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Copy the files
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#create-the-site" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Create the site
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#set-the-file-permissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Set the file permissions
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-run-the-wordpress-installer" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        9. Run the WordPress installer
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-enable-permalinks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        10. Enable permalinks
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-secure-the-site" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        11. Secure the site
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Secure the site">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#block-php-in-the-uploads-folder" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Block PHP in the uploads folder
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#protect-wp-configphp" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Protect wp-config.php
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add-https" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Add HTTPS
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keep-the-server-current" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Keep the server current
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-validate-the-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        12. Validate the installation
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Troubleshooting
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        References
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Prerequisites
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-install-iis" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Install IIS
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-install-the-visual-c-redistributable" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Install the Visual C++ Redistributable
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-install-mysql" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Install MySQL
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Install MySQL">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#install-mysql-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Install MySQL Server
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configure-mysql-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Configure MySQL Server
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#install-mysql-workbench" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Install MySQL Workbench
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-create-the-wordpress-database" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Create the WordPress database
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Create the WordPress database">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#connect-to-mysql" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Connect to MySQL
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#create-the-database-and-the-account" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Create the database and the account
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#check-the-result" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check the result
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-install-php" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. Install PHP
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Install PHP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#extract-the-files-and-set-the-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Extract the files and set the path
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configure-phpini" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Configure php.ini
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-connect-php-to-iis" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7. Connect PHP to IIS
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Connect PHP to IIS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#add-the-handler-mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Add the handler mapping
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add-the-default-document" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Add the default document
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-php" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Test PHP
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-deploy-wordpress" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        8. Deploy WordPress
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Deploy WordPress">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#copy-the-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Copy the files
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#create-the-site" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Create the site
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#set-the-file-permissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Set the file permissions
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-run-the-wordpress-installer" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        9. Run the WordPress installer
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-enable-permalinks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        10. Enable permalinks
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-secure-the-site" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        11. Secure the site
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Secure the site">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#block-php-in-the-uploads-folder" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Block PHP in the uploads folder
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#protect-wp-configphp" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Protect wp-config.php
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add-https" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Add HTTPS
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keep-the-server-current" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Keep the server current
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-validate-the-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        12. Validate the installation
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Troubleshooting
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        References
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Projects
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="wordpress-on-windows-server-with-iis">WordPress on Windows Server with IIS<a class="headerlink" href="#wordpress-on-windows-server-with-iis" title="Permanent link">&para;</a></h1>
+<p>This guide installs WordPress on one Windows Server. Internet Information Services (IIS) serves the site, PHP runs through FastCGI, and MySQL stores the content.</p>
+<div class="flow" role="img" aria-label="Request path: the browser connects to IIS, IIS sends PHP requests through FastCGI to php-cgi.exe, PHP runs WordPress, and WordPress reads and writes the MySQL database.">
+<div class="flow__node"><b>Browser</b><span>HTTP or HTTPS</span></div>
+<div class="flow__link"></div>
+<div class="flow__node flow__node--key"><b>IIS</b><span>Site: WordPress</span></div>
+<div class="flow__link"></div>
+<div class="flow__node flow__node--key"><b>PHP</b><span>FastCGI, php-cgi.exe</span></div>
+<div class="flow__link"></div>
+<div class="flow__node"><b>WordPress</b><span>Site files and code</span></div>
+<div class="flow__link"></div>
+<div class="flow__node flow__node--key"><b>MySQL</b><span>Local, port 3306</span></div>
+</div>
+
+<div class="admonition info">
+<p class="admonition-title">Status of this project</p>
+<p>This guide records a complete build on Windows Server 2025. The build started with MySQL 8.0.46 and was then upgraded to MySQL 8.4.13. Part 4 gives the steps for a new MySQL 8.4 installation, so two of its windows are from MySQL 8.0.</p>
+<p>Some screenshots in parts 1, 2, and 6 are from an earlier installation. They can show older version numbers and a different server name, but the steps are the same. The HTTPS procedure in part 11 is not part of this build.</p>
+<p>Select a screenshot to enlarge it.</p>
+</div>
+<h2 id="1-prerequisites">1. Prerequisites<a class="headerlink" href="#1-prerequisites" title="Permanent link">&para;</a></h2>
+<p>You need a Windows Server with the desktop experience, an administrator account, and an internet connection. Download these six packages before you start.</p>
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Version in this build</th>
+<th>Download</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WordPress</td>
+<td>7.2</td>
+<td><a href="https://wordpress.org/download/">wordpress.org/download</a></td>
+</tr>
+<tr>
+<td>MySQL Server, Windows x64 MSI</td>
+<td>8.4.13</td>
+<td><a href="https://dev.mysql.com/downloads/mysql/8.4.html">dev.mysql.com/downloads/mysql/8.4</a></td>
+</tr>
+<tr>
+<td>MySQL Workbench, Windows x64 MSI</td>
+<td>26.10.0.1</td>
+<td><a href="https://dev.mysql.com/downloads/workbench/">dev.mysql.com/downloads/workbench</a></td>
+</tr>
+<tr>
+<td>PHP, x64 Non Thread Safe, Zip</td>
+<td>8.6.1</td>
+<td><a href="https://www.php.net/downloads.php">php.net/downloads</a></td>
+</tr>
+<tr>
+<td>Visual C++ Redistributable, x64</td>
+<td>14.52.37025</td>
+<td><a href="https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170">Microsoft Learn</a></td>
+</tr>
+<tr>
+<td>IIS URL Rewrite Module, x64</td>
+<td>2.1</td>
+<td><a href="https://www.iis.net/downloads/microsoft/url-rewrite">iis.net/downloads</a></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Check the versions before a new build</p>
+<ul>
+<li><strong>MySQL:</strong> Use MySQL 8.4, which is a long-term support version. Do not start a new build with MySQL 8.0. It reached end of life in April 2026 and gets no more security updates.</li>
+<li><strong>PHP:</strong> PHP 8.6 needs WordPress 7.2 or later. Earlier WordPress versions do not support it.</li>
+</ul>
+</div>
+<details class="note">
+<summary>Screenshots of the download pages</summary>
+<p>These pages show older version numbers. Download the current versions.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/01-wordpress-download.png"><img alt="WordPress download page with the Download WordPress 6.7.2 button" loading="lazy" src="../../assets/images/wordpress/01-wordpress-download.png" /></a>
+<figcaption>WordPress: select the download button.</figcaption>
+</figure></p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/02-php-nts-download.png"><img alt="PHP 8.4.4 download page with the VS17 x64 Non Thread Safe Zip link" loading="lazy" src="../../assets/images/wordpress/02-php-nts-download.png" /></a>
+<figcaption>PHP: select the Zip file under "x64 Non Thread Safe". IIS with FastCGI uses the Non Thread Safe build.</figcaption>
+</figure></p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/03-vc-redist-download.png"><img alt="Table of Visual C++ Redistributable downloads for ARM64, X86, and X64" loading="lazy" src="../../assets/images/wordpress/03-vc-redist-download.png" /></a>
+<figcaption>Visual C++ Redistributable: select the X64 link, because the PHP build is x64.</figcaption>
+</figure></p>
+</details>
+<h2 id="2-install-iis">2. Install IIS<a class="headerlink" href="#2-install-iis" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p>Open <strong>Server Manager</strong>.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/04-server-manager.png"><img alt="Server Manager dashboard on the new server" loading="lazy" src="../../assets/images/wordpress/04-server-manager.png" /></a>
+<figcaption>The Server Manager dashboard before the IIS role is installed.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>Select <strong>Manage</strong>, then <strong>Add Roles and Features</strong>.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/05-manage-menu.png"><img alt="Manage menu open in Server Manager with Add Roles and Features at the top" loading="lazy" src="../../assets/images/wordpress/05-manage-menu.png" /></a>
+<figcaption>The Manage menu is at the top right of Server Manager.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>On <strong>Before you begin</strong>, select <strong>Next</strong>.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/06-before-you-begin.png"><img alt="Before you begin page of the Add Roles and Features Wizard" loading="lazy" src="../../assets/images/wordpress/06-before-you-begin.png" /></a>
+<figcaption>Make sure that the server has a strong administrator password, a static IP address, and current updates.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>On <strong>Installation Type</strong>, keep <strong>Role-based or feature-based installation</strong> and select <strong>Next</strong>.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/07-installation-type.png"><img alt="Installation type page with Role-based or feature-based installation selected" loading="lazy" src="../../assets/images/wordpress/07-installation-type.png" /></a>
+<figcaption>Role-based installation configures one server.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>On <strong>Server Selection</strong>, select the local server and select <strong>Next</strong>.</p>
+</li>
+<li>
+<p>On <strong>Server Roles</strong>, select <strong>Web Server (IIS)</strong>. Select <strong>Add Features</strong> in the window that opens, then select <strong>Next</strong>.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/08-server-roles.png"><img alt="Server roles list that contains Web Server (IIS)" loading="lazy" src="../../assets/images/wordpress/08-server-roles.png" /></a>
+<figcaption>Web Server (IIS) is near the bottom of the list.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>On <strong>Features</strong> and on <strong>Web Server Role (IIS)</strong>, select <strong>Next</strong>.</p>
+</li>
+<li>
+<p>On <strong>Role Services</strong>, keep the default selections and add the services in this table.</p>
+<table>
+<thead>
+<tr>
+<th>Role service</th>
+<th>Necessary for WordPress</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CGI (under <strong>Application Development</strong>)</td>
+<td><strong>Yes</strong></td>
+<td>Supplies the FastCGI module that runs PHP</td>
+</tr>
+<tr>
+<td>Custom Logging (under <strong>Health and Diagnostics</strong>)</td>
+<td>No</td>
+<td>Log files in a custom format</td>
+</tr>
+<tr>
+<td>Logging Tools (under <strong>Health and Diagnostics</strong>)</td>
+<td>No</td>
+<td>Tools to manage and analyze the logs</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Install only what you use</p>
+<p>WordPress needs only CGI. Each additional service gives an attacker more to work with.</p>
+</div>
+</li>
+<li>
+<p>Select <strong>Next</strong>. On <strong>Confirmation</strong>, select <strong>Install</strong>.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/09-confirm-install.png"><img alt="Confirmation page that lists the selected IIS role services" loading="lazy" src="../../assets/images/wordpress/09-confirm-install.png" /></a>
+<figcaption>Compare the list with your selections before you install.</figcaption>
+</figure></p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/10-install-progress.png"><img alt="Installation progress page that lists the Web Server role services and CGI" loading="lazy" src="../../assets/images/wordpress/10-install-progress.png" /></a>
+<figcaption>The installation is in progress. CGI is in the list under Application Development.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>When the installation is complete, open Microsoft Edge and go to <code>http://localhost</code>. The IIS welcome page opens.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/11-iis-default-page.png"><img alt="IIS welcome page open at localhost in Microsoft Edge" loading="lazy" src="../../assets/images/wordpress/11-iis-default-page.png" /></a>
+<figcaption>This page confirms that IIS operates.</figcaption>
+</figure></p>
+</li>
+</ol>
+<h2 id="3-install-the-visual-c-redistributable">3. Install the Visual C++ Redistributable<a class="headerlink" href="#3-install-the-visual-c-redistributable" title="Permanent link">&para;</a></h2>
+<p>PHP for Windows and MySQL need this runtime. Install it before you install them.</p>
+<ol>
+<li>Run <code>vc_redist.x64.exe</code>.</li>
+<li>
+<p>Accept the license terms and select <strong>Install</strong>.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/12-vc-redist-install.png"><img alt="Visual C++ v14 Redistributable x64 installer, version 14.52.37025, with the license check box" loading="lazy" src="../../assets/images/wordpress/12-vc-redist-install.png" /></a>
+<figcaption>The Install button becomes available after you accept the license terms.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>Restart the server if the installer tells you to.</p>
+</li>
+</ol>
+<h2 id="4-install-mysql">4. Install MySQL<a class="headerlink" href="#4-install-mysql" title="Permanent link">&para;</a></h2>
+<p>The installation uses two packages. MySQL Server is the database, and MySQL Workbench is the tool that manages it.</p>
+<h3 id="install-mysql-server">Install MySQL Server<a class="headerlink" href="#install-mysql-server" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p>Run the MySQL Server MSI file, for example <code>mysql-8.4.13-winx64.msi</code>. Select <strong>Next</strong>. If the license page opens, accept the terms and select <strong>Next</strong>.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/13-mysql-setup-welcome.png"><img alt="Welcome page of the MySQL Server 8.4 Setup Wizard" loading="lazy" src="../../assets/images/wordpress/13-mysql-setup-welcome.png" /></a>
+<figcaption>The setup wizard installs the server files.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>Select <strong>Typical</strong>, then <strong>Install</strong>.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/14-mysql-setup-type.png"><img alt="Choose Setup Type page with Typical, Custom, and Complete" loading="lazy" src="../../assets/images/wordpress/14-mysql-setup-type.png" /></a>
+<figcaption>Typical includes all that WordPress needs.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>Keep <strong>Run MySQL Configurator</strong> selected, then select <strong>Finish</strong>.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/15-mysql-setup-complete.png"><img alt="Last page of the MySQL Server Setup Wizard with Run MySQL Configurator selected" loading="lazy" src="../../assets/images/wordpress/15-mysql-setup-complete.png" /></a>
+<figcaption>MySQL Server does not start until MySQL Configurator is complete.</figcaption>
+</figure></p>
+</li>
+</ol>
+<h3 id="configure-mysql-server">Configure MySQL Server<a class="headerlink" href="#configure-mysql-server" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p>On <strong>Welcome</strong>, select <strong>Next</strong>. If <strong>Data Directory</strong> opens, keep the default folder and select <strong>Next</strong>.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/16-configurator-welcome.png"><img alt="Welcome page of MySQL Configurator for MySQL Server 8.4.13" loading="lazy" src="../../assets/images/wordpress/16-configurator-welcome.png" /></a>
+<figcaption>MySQL Configurator starts after the setup wizard. You can also start it from the Start menu.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>On <strong>Type and Networking</strong>, set <strong>Config Type</strong> to <strong>Server Computer</strong>. Set the firewall option as shown in the note, then select <strong>Next</strong>.</p>
+<div class="admonition note">
+<p class="admonition-title">Is MySQL on the same server as WordPress?</p>
+<ul>
+<li><strong>Same server (this guide):</strong> Clear <strong>Open Windows Firewall ports for network access</strong>. WordPress connects through <code>localhost</code>, so other computers do not need access to MySQL.</li>
+<li><strong>Different servers:</strong> Keep the option selected. Then change the firewall rule so that only the WordPress server can connect. In part 5, use the address of the WordPress server for <code>wp_user</code>, not <code>localhost</code>.</li>
+</ul>
+</div>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/17-mysql-type-and-networking.png"><img alt="Type and Networking page with Server Computer selected and the firewall option clear" loading="lazy" src="../../assets/images/wordpress/17-mysql-type-and-networking.png" /></a>
+<figcaption>The firewall option is clear, because MySQL and WordPress are on the same server.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>On <strong>Accounts and Roles</strong>, set a strong root password. Keep it in a password manager, then select <strong>Next</strong>.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/18-mysql-accounts-and-roles.png"><img alt="Accounts and Roles page with empty root password fields" loading="lazy" src="../../assets/images/wordpress/18-mysql-accounts-and-roles.png" /></a>
+<figcaption>Do not add a user here. Part 5 creates the account for WordPress with only the necessary privileges.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>On <strong>Windows Service</strong>, keep the default values, then select <strong>Next</strong>. The default service name is <code>MySQL84</code>.</p>
+</li>
+<li>
+<p>On <strong>Server File Permissions</strong>, keep the first option, then select <strong>Next</strong>.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/19-server-file-permissions.png"><img alt="Server File Permissions page with full access for the service account and the administrators group only" loading="lazy" src="../../assets/images/wordpress/19-server-file-permissions.png" /></a>
+<figcaption>The first option prevents access to the database files by other users.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>On <strong>Sample Databases</strong>, keep all the options clear, then select <strong>Next</strong>. WordPress does not use them.</p>
+</li>
+<li>On <strong>Apply Configuration</strong>, select <strong>Execute</strong>. When all the steps are complete, select <strong>Next</strong>.</li>
+<li>
+<p>On <strong>Configuration Complete</strong>, select <strong>Finish</strong>.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/20-configuration-complete.png"><img alt="Configuration Complete page of MySQL Configurator" loading="lazy" src="../../assets/images/wordpress/20-configuration-complete.png" /></a>
+<figcaption>MySQL Server now operates as a Windows service.</figcaption>
+</figure></p>
+</li>
+</ol>
+<h3 id="install-mysql-workbench">Install MySQL Workbench<a class="headerlink" href="#install-mysql-workbench" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p>Run the MySQL Workbench MSI file. Select <strong>Next</strong>.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/21-workbench-setup-welcome.png"><img alt="Welcome page of the MySQL Workbench Setup Wizard" loading="lazy" src="../../assets/images/wordpress/21-workbench-setup-welcome.png" /></a>
+<figcaption>MySQL Workbench has its own setup wizard.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>On <strong>Installation Scope</strong>, select who can use MySQL Workbench, then select <strong>Next</strong>.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/22-workbench-setup-scope.png"><img alt="Installation Scope page with the option for the current user selected" loading="lazy" src="../../assets/images/wordpress/22-workbench-setup-scope.png" /></a>
+<figcaption>The first option is sufficient if only one administrator manages the database.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>Select <strong>Install</strong>.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/23-workbench-setup-ready.png"><img alt="Ready to install MySQL Workbench page" loading="lazy" src="../../assets/images/wordpress/23-workbench-setup-ready.png" /></a>
+<figcaption>Select Back if you must change the installation scope.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>Keep <strong>Run MySQL Workbench</strong> selected, then select <strong>Finish</strong>.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/24-workbench-setup-complete.png"><img alt="Last page of the MySQL Workbench Setup Wizard with Run MySQL Workbench selected" loading="lazy" src="../../assets/images/wordpress/24-workbench-setup-complete.png" /></a>
+<figcaption>MySQL Workbench opens after you select Finish.</figcaption>
+</figure></p>
+</li>
+</ol>
+<details class="example">
+<summary>Upgrade a MySQL 8.0 server to MySQL 8.4</summary>
+<p>Use this procedure if the server already has MySQL 8.0. This build used it to go from 8.0.46 to 8.4.13. The upgrade keeps the databases and the accounts.</p>
+<ol>
+<li>Make sure that the MySQL 8.0 service operates. Make a backup of the server.</li>
+<li>Do the steps in <a href="#install-mysql-server">Install MySQL Server</a> with the MySQL 8.4 MSI file.</li>
+<li>
+<p>On <strong>MySQL Server Installations</strong>, select <strong>Perform an in-place upgrade</strong>. Enter the root password and select <strong>Connect</strong>. Make sure that <strong>Version</strong> shows the MySQL 8.0 server, then select <strong>Next</strong>.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/25-upgrade-in-place.png"><img alt="MySQL Server Installations page with the in-place upgrade option selected" loading="lazy" src="../../assets/images/wordpress/25-upgrade-in-place.png" /></a>
+<figcaption>This page opens only if MySQL Configurator finds a MySQL server.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>On <strong>Backup Data</strong>, select <strong>Run a mysqldump backup prior to upgrade</strong>, then select <strong>Next</strong>.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/26-upgrade-backup.png"><img alt="Backup Data page with the mysqldump backup option selected" loading="lazy" src="../../assets/images/wordpress/26-upgrade-backup.png" /></a>
+<figcaption>The backup lets you restore the data if the upgrade fails.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>On <strong>Server File Permissions</strong>, keep the first option, then select <strong>Next</strong>.</p>
+</li>
+<li>
+<p>On <strong>Apply Configuration</strong>, select <strong>Execute</strong>. Do not stop the procedure. MySQL Configurator removes MySQL 8.0 as the last step.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/27-upgrade-apply.png"><img alt="Apply Configuration page during the upgrade from MySQL 8.0.46 to 8.4.13" loading="lazy" src="../../assets/images/wordpress/27-upgrade-apply.png" /></a>
+<figcaption>The upgrade of the system tables can take a long time.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>Select <strong>Next</strong>, then <strong>Finish</strong>. Open the WordPress site and make sure that it operates.</p>
+</li>
+</ol>
+</details>
+<h2 id="5-create-the-wordpress-database">5. Create the WordPress database<a class="headerlink" href="#5-create-the-wordpress-database" title="Permanent link">&para;</a></h2>
+<p>This part uses SQL statements for all the database steps. They give the same result in each version of MySQL Workbench and in the <code>mysql</code> command-line client.</p>
+<h3 id="connect-to-mysql">Connect to MySQL<a class="headerlink" href="#connect-to-mysql" title="Permanent link">&para;</a></h3>
+<ol>
+<li>In MySQL Workbench, open the connection <code>root@localhost:3306</code> under <strong>Database Connections</strong>. If it is not there, create a connection to <code>localhost</code>, port <code>3306</code>, with the user <code>root</code>. Connections from MySQL Workbench 8.0 are in a folder of imported connections.</li>
+<li>
+<p>Enter the root password from part 4, then select <strong>OK</strong>.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/28-workbench-root-password.png"><img alt="MySQL Workbench window that asks for the password for root at localhost, port 3306" loading="lazy" src="../../assets/images/wordpress/28-workbench-root-password.png" /></a>
+<figcaption>The connection uses the root account, because only an administrator can create databases and accounts.</figcaption>
+</figure></p>
+</li>
+</ol>
+<h3 id="create-the-database-and-the-account">Create the database and the account<a class="headerlink" href="#create-the-database-and-the-account" title="Permanent link">&para;</a></h3>
+<div class="admonition warning">
+<p class="admonition-title">Do not use root for WordPress</p>
+<p>Root controls every database on the server. If an attacker gets the password from <code>wp-config.php</code>, an account with rights to one schema limits the damage.</p>
+</div>
+<ol>
+<li>
+<p>Open an SQL editor tab in the connection and copy these statements into it.</p>
+<div class="highlight"><span class="filename">Create the database and the account</span><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">wordpress</span><span class="w"> </span><span class="nb">CHARACTER</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">utf8mb4</span><span class="p">;</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="s1">'wp_user'</span><span class="o">@</span><span class="s1">'localhost'</span><span class="w"> </span><span class="n">IDENTIFIED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="s1">'replace-with-a-strong-password'</span><span class="p">;</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">REVOKE</span><span class="w"> </span><span class="k">ALL</span><span class="w"> </span><span class="k">PRIVILEGES</span><span class="p">,</span><span class="w"> </span><span class="k">GRANT</span><span class="w"> </span><span class="k">OPTION</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="s1">'wp_user'</span><span class="o">@</span><span class="s1">'localhost'</span><span class="p">;</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">GRANT</span><span class="w"> </span><span class="k">ALL</span><span class="w"> </span><span class="k">PRIVILEGES</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">wordpress</span><span class="p">.</span><span class="o">*</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="s1">'wp_user'</span><span class="o">@</span><span class="s1">'localhost'</span><span class="p">;</span>
+</code></pre></div>
+</li>
+<li>
+<p>Replace <code>replace-with-a-strong-password</code> with a strong, unique password. Do not use the characters <code>'</code> or <code>\</code> in it.</p>
+</li>
+<li>
+<p>Select <strong>Run</strong>, or press <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-enter">Enter</kbd></span>, to run all the statements.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/29-workbench-run-script.png"><img alt="SQL editor in MySQL Workbench with the Run menu open and Run Script at the top" loading="lazy" src="../../assets/images/wordpress/29-workbench-run-script.png" /></a>
+<figcaption>Run Script runs all the statements. Run Current Statement runs only the statement at the cursor.</figcaption>
+</figure></p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CREATE DATABASE</code></td>
+<td>Creates the <code>wordpress</code> schema with the character set that WordPress uses.</td>
+</tr>
+<tr>
+<td><code>CREATE USER</code></td>
+<td>Creates <code>wp_user</code>. The <code>localhost</code> value permits connections from this server only. If the account exists, this statement does not change its password.</td>
+</tr>
+<tr>
+<td><code>REVOKE</code></td>
+<td>Removes all privileges that the account already has, for example an administrator role. It has no effect on a new account.</td>
+</tr>
+<tr>
+<td><code>GRANT</code></td>
+<td>Gives all privileges on the <code>wordpress</code> schema only. WordPress does not operate without this statement.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Keep the sequence</p>
+<p><code>REVOKE</code> also removes the privileges on the <code>wordpress</code> schema. Always run <code>GRANT</code> after it.</p>
+</div>
+<h3 id="check-the-result">Check the result<a class="headerlink" href="#check-the-result" title="Permanent link">&para;</a></h3>
+<p>Replace the text in the SQL editor with these statements, then select <strong>Run</strong> again.</p>
+<div class="highlight"><span class="filename">Check the database and the account</span><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">SHOW</span><span class="w"> </span><span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">wordpress</span><span class="p">;</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">GRANTS</span><span class="w"> </span><span class="k">FOR</span><span class="w"> </span><span class="s1">'wp_user'</span><span class="o">@</span><span class="s1">'localhost'</span><span class="p">;</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SHOW CREATE DATABASE</code></td>
+<td>The result contains <code>CHARACTER SET utf8mb4</code>.</td>
+</tr>
+<tr>
+<td><code>SHOW GRANTS</code></td>
+<td>There are only two lines: <code>GRANT USAGE ON *.*</code>, which gives no privileges, and <code>GRANT ALL PRIVILEGES</code> on <code>wordpress</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-install-php">6. Install PHP<a class="headerlink" href="#6-install-php" title="Permanent link">&para;</a></h2>
+<h3 id="extract-the-files-and-set-the-path">Extract the files and set the path<a class="headerlink" href="#extract-the-files-and-set-the-path" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p>Extract the PHP Zip file into a new folder, <code>C:\php</code>. Make sure that <code>php-cgi.exe</code> is directly in that folder.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/30-php-folder.png"><img alt="Local disk C with the php folder selected" loading="lazy" src="../../assets/images/wordpress/30-php-folder.png" /></a>
+<figcaption>The php folder is at the root of drive C.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>Press <span class="keys"><kbd class="key-windows">Win</kbd><span>+</span><kbd class="key-r">R</kbd></span>, enter <code>systempropertiesadvanced</code>, and select <strong>OK</strong>.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/31-run-dialog.png"><img alt="Run window with the command systempropertiesadvanced" loading="lazy" src="../../assets/images/wordpress/31-run-dialog.png" /></a>
+<figcaption>This command opens the Advanced tab of System Properties.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>Select <strong>Environment Variables</strong>.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/32-system-properties.png"><img alt="Advanced tab of System Properties with the Environment Variables button" loading="lazy" src="../../assets/images/wordpress/32-system-properties.png" /></a>
+<figcaption>The button is at the bottom of the tab.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>Under <strong>System variables</strong>, select <strong>Path</strong>, then <strong>Edit</strong>.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/33-environment-variables.png"><img alt="Environment Variables window with Path selected under System variables" loading="lazy" src="../../assets/images/wordpress/33-environment-variables.png" /></a>
+<figcaption>Use the lower list. The upper list applies only to the current user.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>Select <strong>New</strong> and enter <code>C:\php</code>. Select <strong>OK</strong> in each of the three windows.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/34-path-entry.png"><img alt="Edit environment variable window with c:\php as the last entry" loading="lazy" src="../../assets/images/wordpress/34-path-entry.png" /></a>
+<figcaption>Windows can now find the PHP programs from any folder.</figcaption>
+</figure></p>
+</li>
+</ol>
+<h3 id="configure-phpini">Configure php.ini<a class="headerlink" href="#configure-phpini" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p>In <code>C:\php</code>, copy <code>php.ini-production</code> and name the copy <code>php.ini</code>.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/35-php-ini-production.png"><img alt="The php folder with the file php.ini-production selected" loading="lazy" src="../../assets/images/wordpress/35-php-ini-production.png" /></a>
+<figcaption>PHP supplies php.ini-production as a template.</figcaption>
+</figure></p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/36-php-ini-copy.png"><img alt="The php folder with the new php configuration settings file selected" loading="lazy" src="../../assets/images/wordpress/36-php-ini-copy.png" /></a>
+<figcaption>The copy shows as php with the type Configuration settings, because Windows hides the file extension.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>Create the folder <code>C:\php\tmp</code>. PHP keeps uploads there until WordPress moves them.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/37-php-tmp-folder.png"><img alt="The php folder with the new tmp folder selected" loading="lazy" src="../../assets/images/wordpress/37-php-tmp-folder.png" /></a>
+<figcaption>The tmp folder is outside the public site.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>Open <code>php.ini</code> in a text editor as administrator. Set these values. If a line starts with <code>;</code>, remove the <code>;</code> to enable it.</p>
+<div class="highlight"><span class="filename">C:\php\php.ini</span><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1">; IIS and FastCGI</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="na">cgi.force_redirect</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">0</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="na">cgi.fix_pathinfo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">1</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="na">fastcgi.impersonate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">1</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="na">fastcgi.logging</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">0</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="c1">; Extensions</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="na">extension_dir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"C:\php\ext"</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="na">extension</span><span class="o">=</span><span class="s">curl</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="na">extension</span><span class="o">=</span><span class="s">fileinfo</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="na">extension</span><span class="o">=</span><span class="s">gd</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="na">extension</span><span class="o">=</span><span class="s">intl</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="na">extension</span><span class="o">=</span><span class="s">mbstring</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="na">extension</span><span class="o">=</span><span class="s">exif</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="na">extension</span><span class="o">=</span><span class="s">mysqli</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="na">extension</span><span class="o">=</span><span class="s">openssl</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="na">extension</span><span class="o">=</span><span class="s">pdo_mysql</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="na">extension</span><span class="o">=</span><span class="s">zip</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="c1">; Uploads</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="na">upload_tmp_dir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"C:\php\tmp"</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="na">upload_max_filesize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">20M</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="na">post_max_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">25M</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="na">memory_limit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">256M</span>
+</code></pre></div>
+</li>
+<li>
+<p>Open a new PowerShell window and test the configuration.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">php</span> <span class="n">-v</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">php</span> <span class="p">-</span><span class="n">-ini</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">php</span> <span class="n">-m</span>
+</code></pre></div>
+<p><code>php --ini</code> must show <code>C:\php\php.ini</code> as the loaded file. <code>php -m</code> must list <code>mysqli</code>, and there must be no startup warnings.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/38-php-cli-test.png"><img alt="PowerShell output of php -v, php --ini, and php -m with PHP 8.6.1 and the loaded modules" loading="lazy" src="../../assets/images/wordpress/38-php-cli-test.png" /></a>
+<figcaption>PHP 8.6.1 loads C:\php\php.ini, and the module list contains mysqli.</figcaption>
+</figure></p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cgi.force_redirect = 0</code></td>
+<td>PHP does not run under IIS if this check is on.</td>
+</tr>
+<tr>
+<td><code>fastcgi.impersonate = 1</code></td>
+<td>PHP runs with the identity that IIS gives to the request. Part 8 sets that identity.</td>
+</tr>
+<tr>
+<td><code>extension_dir</code></td>
+<td>Tells PHP where the extension files are.</td>
+</tr>
+<tr>
+<td><code>extension=mysqli</code></td>
+<td>WordPress uses it to connect to MySQL. WordPress core does not use <code>pdo_mysql</code>, but some plugins do.</td>
+</tr>
+<tr>
+<td><code>upload_tmp_dir</code></td>
+<td>Keeps temporary uploads out of the public site.</td>
+</tr>
+<tr>
+<td><code>post_max_size = 25M</code></td>
+<td>Stays below the default IIS request limit of approximately 28.6 MB.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-connect-php-to-iis">7. Connect PHP to IIS<a class="headerlink" href="#7-connect-php-to-iis" title="Permanent link">&para;</a></h2>
+<h3 id="add-the-handler-mapping">Add the handler mapping<a class="headerlink" href="#add-the-handler-mapping" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p>In <strong>Server Manager</strong>, select <strong>Tools</strong>, then <strong>Internet Information Services (IIS) Manager</strong>.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/39-tools-menu.png"><img alt="Tools menu in Server Manager with Internet Information Services (IIS) Manager selected" loading="lazy" src="../../assets/images/wordpress/39-tools-menu.png" /></a>
+<figcaption>The Tools menu is at the top right of Server Manager.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>In the <strong>Connections</strong> panel, select the server name.</p>
+</li>
+<li>
+<p>Open <strong>Handler Mappings</strong>. In the <strong>Actions</strong> panel, select <strong>Add Module Mapping</strong>.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/40-handler-mappings.png"><img alt="IIS Manager features for the server with Handler Mappings selected" loading="lazy" src="../../assets/images/wordpress/40-handler-mappings.png" /></a>
+<figcaption>Make sure that the server name is selected on the left, not a site.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>Set these values.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Request path</td>
+<td><code>*.php</code></td>
+</tr>
+<tr>
+<td>Module</td>
+<td><code>FastCgiModule</code></td>
+</tr>
+<tr>
+<td>Executable</td>
+<td><code>C:\php\php-cgi.exe</code></td>
+</tr>
+<tr>
+<td>Name</td>
+<td><code>PHP-FastCGI</code></td>
+</tr>
+</tbody>
+</table>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/41-add-module-mapping.png"><img alt="Add Module Mapping window with the PHP FastCGI values" loading="lazy" src="../../assets/images/wordpress/41-add-module-mapping.png" /></a>
+<figcaption>The four values are complete. Do not select OK before the next step.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>Select <strong>Request Restrictions</strong>. Select <strong>Invoke handler only if request is mapped to</strong>, select <strong>File or folder</strong>, then select <strong>OK</strong>.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/42-request-restrictions.png"><img alt="Request Restrictions window with File or folder selected" loading="lazy" src="../../assets/images/wordpress/42-request-restrictions.png" /></a>
+<figcaption>IIS sends a request to PHP only if the file or folder exists.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>Select <strong>OK</strong>. When IIS asks if you want to create a FastCGI application, select <strong>Yes</strong>.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/43-create-fastcgi-application.png"><img alt="Message that asks to create a FastCGI application for the executable" loading="lazy" src="../../assets/images/wordpress/43-create-fastcgi-application.png" /></a>
+<figcaption>Yes adds php-cgi.exe to the FastCGI applications.</figcaption>
+</figure></p>
+</li>
+</ol>
+<h3 id="add-the-default-document">Add the default document<a class="headerlink" href="#add-the-default-document" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p>Select the server name again and open <strong>Default Document</strong>.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/44-default-document.png"><img alt="IIS Manager features for the server with Default Document selected" loading="lazy" src="../../assets/images/wordpress/44-default-document.png" /></a>
+<figcaption>Default Document is in the IIS section.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>Select <strong>Add</strong>, enter <code>index.php</code>, and select <strong>OK</strong>.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/45-add-default-document.png"><img alt="Add Default Document window with the name index.php" loading="lazy" src="../../assets/images/wordpress/45-add-default-document.png" /></a>
+<figcaption>The Add command is in the Actions panel on the right.</figcaption>
+</figure></p>
+</li>
+</ol>
+<h3 id="test-php">Test PHP<a class="headerlink" href="#test-php" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p>Open PowerShell as administrator. Restart IIS and create a test page.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">iisreset</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nb">Set-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">inetpub</span><span class="p">\</span><span class="n">wwwroot</span><span class="p">\</span><span class="n">test</span><span class="p">.</span><span class="n">php</span> <span class="n">-Value</span> <span class="s1">'&lt;?php phpinfo();'</span>
+</code></pre></div>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/46-test-page-commands.png"><img alt="PowerShell output of iisreset and the Set-Content command" loading="lazy" src="../../assets/images/wordpress/46-test-page-commands.png" /></a>
+<figcaption>IIS restarted, and the test page is in the root of the default site.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>Go to <code>http://localhost/test.php</code>. The PHP information page opens. <strong>Server API</strong> must show <code>CGI/FastCGI</code>.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/47-phpinfo.png"><img alt="PHP information page for PHP 8.6.1 with Server API CGI/FastCGI" loading="lazy" src="../../assets/images/wordpress/47-phpinfo.png" /></a>
+<figcaption>PHP operates through FastCGI and uses C:\php\php.ini.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>Delete the test page. It shows configuration data that attackers can use.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nb">Remove-Item</span> <span class="n">C</span><span class="p">:\</span><span class="n">inetpub</span><span class="p">\</span><span class="n">wwwroot</span><span class="p">\</span><span class="n">test</span><span class="p">.</span><span class="n">php</span>
+</code></pre></div>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/48-remove-test-page.png"><img alt="PowerShell window after the Remove-Item command" loading="lazy" src="../../assets/images/wordpress/48-remove-test-page.png" /></a>
+<figcaption>The command shows no output when it is successful.</figcaption>
+</figure></p>
+</li>
+</ol>
+<h2 id="8-deploy-wordpress">8. Deploy WordPress<a class="headerlink" href="#8-deploy-wordpress" title="Permanent link">&para;</a></h2>
+<h3 id="copy-the-files">Copy the files<a class="headerlink" href="#copy-the-files" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p>Extract the WordPress Zip file into <code>C:\inetpub\wwwroot</code>.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/49-extract-wordpress.png"><img alt="Extract Compressed Folders window with the destination C:\inetpub\wwwroot" loading="lazy" src="../../assets/images/wordpress/49-extract-wordpress.png" /></a>
+<figcaption>Remove the folder name that Windows adds to the end of the path.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>The Zip file contains a <code>wordpress</code> folder, so the result is <code>C:\inetpub\wwwroot\wordpress</code>. Make sure that <code>wp-login.php</code> is directly in that folder.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/50-wwwroot-folder.png"><img alt="The wwwroot folder with the new wordpress folder" loading="lazy" src="../../assets/images/wordpress/50-wwwroot-folder.png" /></a>
+<figcaption>The wordpress folder is adjacent to the default IIS files.</figcaption>
+</figure></p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/51-wp-login-file.png"><img alt="The wordpress folder with the file wp-login.php selected" loading="lazy" src="../../assets/images/wordpress/51-wp-login-file.png" /></a>
+<figcaption>wp-login.php is directly in the wordpress folder. Later parts of this guide create wp-config.php and web.config.</figcaption>
+</figure></p>
+</li>
+</ol>
+<h3 id="create-the-site">Create the site<a class="headerlink" href="#create-the-site" title="Permanent link">&para;</a></h3>
+<ol>
+<li>In IIS Manager, expand <strong>Sites</strong>. Select <strong>Default Web Site</strong>, then select <strong>Stop</strong> in the <strong>Actions</strong> panel. This makes port 80 available.</li>
+<li>
+<p>Right-click <strong>Sites</strong> and select <strong>Add Website</strong>.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/52-add-website-menu.png"><img alt="Shortcut menu of Sites in IIS Manager with Add Website selected" loading="lazy" src="../../assets/images/wordpress/52-add-website-menu.png" /></a>
+<figcaption>The Add Website command is in the shortcut menu of Sites.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>Set these values, then select <strong>OK</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Site name</td>
+<td><code>WordPress</code></td>
+</tr>
+<tr>
+<td>Application pool</td>
+<td><code>WordPress</code> (IIS creates it)</td>
+</tr>
+<tr>
+<td>Physical path</td>
+<td><code>C:\inetpub\wwwroot\wordpress</code></td>
+</tr>
+<tr>
+<td>Binding</td>
+<td><code>http</code>, port <code>80</code></td>
+</tr>
+<tr>
+<td>Host name</td>
+<td>Empty, or the DNS name of the site</td>
+</tr>
+</tbody>
+</table>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/53-add-website.png"><img alt="Add Website window with the values for the WordPress site" loading="lazy" src="../../assets/images/wordpress/53-add-website.png" /></a>
+<figcaption>IIS sets the application pool name when you enter the site name.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>Select <strong>Application Pools</strong>, then open the <code>WordPress</code> pool. Set <strong>.NET CLR version</strong> to <strong>No Managed Code</strong>.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/54-application-pools.png"><img alt="Application Pools list with the WordPress pool selected" loading="lazy" src="../../assets/images/wordpress/54-application-pools.png" /></a>
+<figcaption>IIS created the WordPress pool with the site.</figcaption>
+</figure></p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/55-edit-application-pool.png"><img alt="Edit Application Pool window with No Managed Code selected" loading="lazy" src="../../assets/images/wordpress/55-edit-application-pool.png" /></a>
+<figcaption>PHP does not use the .NET runtime.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>Select the <strong>WordPress</strong> site and open <strong>Authentication</strong>.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/56-site-authentication.png"><img alt="IIS Manager with the WordPress site and the Authentication feature selected" loading="lazy" src="../../assets/images/wordpress/56-site-authentication.png" /></a>
+<figcaption>Select the site here, not the server.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>Select <strong>Anonymous Authentication</strong>, then <strong>Edit</strong> in the <strong>Actions</strong> panel. Select <strong>Application pool identity</strong>, then <strong>OK</strong>.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/57-anonymous-authentication.png"><img alt="Authentication list with Anonymous Authentication enabled" loading="lazy" src="../../assets/images/wordpress/57-anonymous-authentication.png" /></a>
+<figcaption>Anonymous Authentication is on by default.</figcaption>
+</figure></p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/58-application-pool-identity.png"><img alt="Edit Anonymous Authentication Credentials window with Application pool identity selected" loading="lazy" src="../../assets/images/wordpress/58-application-pool-identity.png" /></a>
+<figcaption>This setting replaces the default IUSR account.</figcaption>
+</figure></p>
+</li>
+</ol>
+<h3 id="set-the-file-permissions">Set the file permissions<a class="headerlink" href="#set-the-file-permissions" title="Permanent link">&para;</a></h3>
+<p>PHP now runs as the virtual account <code>IIS AppPool\WordPress</code>. Give that account permission to change the site files and the upload folder. Run these commands in PowerShell as administrator.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">icacls</span> <span class="s2">"C:\inetpub\wwwroot\wordpress"</span> <span class="p">/</span><span class="n">grant</span> <span class="s2">"IIS AppPool\WordPress:(OI)(CI)M"</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">icacls</span> <span class="s2">"C:\php\tmp"</span> <span class="p">/</span><span class="n">grant</span> <span class="s2">"IIS AppPool\WordPress:(OI)(CI)M"</span>
+</code></pre></div>
+<figure>
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/59-file-permissions.png"><img alt="PowerShell output of the two icacls commands with no failures" loading="lazy" src="../../assets/images/wordpress/59-file-permissions.png" /></a>
+
+<figcaption>Each command must show "Failed processing 0 files".</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th>Permission model</th>
+<th>Advantage</th>
+<th>Disadvantage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modify on the full site (used here)</td>
+<td>WordPress can update itself, its plugins, and its themes.</td>
+<td>A compromised plugin can change site files.</td>
+</tr>
+<tr>
+<td>Modify on <code>wp-content</code> only</td>
+<td>WordPress core files stay read-only.</td>
+<td>An administrator must install core updates manually.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-run-the-wordpress-installer">9. Run the WordPress installer<a class="headerlink" href="#9-run-the-wordpress-installer" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Go to <code>http://localhost</code>. If the site has a DNS name, use that name, because WordPress saves this address as the site URL.</li>
+<li>
+<p>Select a language, then select <strong>Continue</strong>.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/60-wp-language.png"><img alt="WordPress language page with English (United States) selected" loading="lazy" src="../../assets/images/wordpress/60-wp-language.png" /></a>
+<figcaption>WordPress opens this page because wp-config.php does not exist yet.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>Read the introduction page, then select <strong>Let's go!</strong></p>
+</li>
+<li>
+<p>Enter the database values, then select <strong>Submit</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Database Name</td>
+<td><code>wordpress</code></td>
+</tr>
+<tr>
+<td>Username</td>
+<td><code>wp_user</code></td>
+</tr>
+<tr>
+<td>Password</td>
+<td>The <code>wp_user</code> password from part 5</td>
+</tr>
+<tr>
+<td>Database Host</td>
+<td><code>localhost</code></td>
+</tr>
+<tr>
+<td>Table Prefix</td>
+<td><code>wp_</code></td>
+</tr>
+</tbody>
+</table>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/61-wp-database.png"><img alt="WordPress database page with the values for the wordpress schema" loading="lazy" src="../../assets/images/wordpress/61-wp-database.png" /></a>
+<figcaption>Use the wp_user account, not root.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>Select <strong>Run the installation</strong>. WordPress creates <code>wp-config.php</code> with unique security keys.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/62-wp-run-installation.png"><img alt="WordPress page that confirms the database connection with the Run the installation button" loading="lazy" src="../../assets/images/wordpress/62-wp-run-installation.png" /></a>
+<figcaption>This page confirms that WordPress can connect to MySQL.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>Enter the site title, an administrator user name, a strong password, and an email address. Do not use <code>admin</code> as the user name.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/63-wp-site-information.png"><img alt="WordPress site information page with the site title, user name, and password fields" loading="lazy" src="../../assets/images/wordpress/63-wp-site-information.png" /></a>
+<figcaption>For a lab, select the option that discourages search engines. For a public site, keep it clear.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>Select <strong>Install WordPress</strong>, then log in at <code>/wp-admin</code>.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/64-wp-login.png"><img alt="WordPress login page" loading="lazy" src="../../assets/images/wordpress/64-wp-login.png" /></a>
+<figcaption>Log in with the administrator account from step 6.</figcaption>
+</figure></p>
+</li>
+</ol>
+<h2 id="10-enable-permalinks">10. Enable permalinks<a class="headerlink" href="#10-enable-permalinks" title="Permanent link">&para;</a></h2>
+<p>Permalinks give posts readable addresses, for example <code>/sample-post/</code>. IIS needs the URL Rewrite module for this.</p>
+<ol>
+<li>
+<p>Run the URL Rewrite installer from part 1, then close and open IIS Manager again.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/65-url-rewrite-license.png"><img alt="License page of the IIS URL Rewrite Module 2 installer" loading="lazy" src="../../assets/images/wordpress/65-url-rewrite-license.png" /></a>
+<figcaption>Accept the license terms, then select Install.</figcaption>
+</figure></p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/66-url-rewrite-complete.png"><img alt="Last page of the IIS URL Rewrite Module 2 installer" loading="lazy" src="../../assets/images/wordpress/66-url-rewrite-complete.png" /></a>
+<figcaption>Select Finish to close the installer.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>In WordPress, go to <strong>Settings → Permalinks</strong>. Select <strong>Post name</strong>, then <strong>Save Changes</strong>.</p>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/67-permalinks.png"><img alt="WordPress Permalinks page with Post name selected" loading="lazy" src="../../assets/images/wordpress/67-permalinks.png" /></a>
+<figcaption>Post name uses the structure /%postname%/.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>Open a post. If it opens at its new address, the configuration is complete.</p>
+</li>
+</ol>
+<p>WordPress writes the rule to <code>web.config</code> in the site folder. If it cannot write the file, create it with this content.</p>
+<div class="highlight"><span class="filename">C:\inetpub\wwwroot\wordpress\web.config</span><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="cp">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="nt">&lt;configuration&gt;</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">  </span><span class="nt">&lt;system.webServer&gt;</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span><span class="nt">&lt;rewrite&gt;</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">      </span><span class="nt">&lt;rules&gt;</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">        </span><span class="nt">&lt;rule</span><span class="w"> </span><span class="na">name=</span><span class="s">"WordPress"</span><span class="w"> </span><span class="na">patternSyntax=</span><span class="s">"Wildcard"</span><span class="nt">&gt;</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">          </span><span class="nt">&lt;match</span><span class="w"> </span><span class="na">url=</span><span class="s">"*"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">          </span><span class="nt">&lt;conditions&gt;</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="w">            </span><span class="nt">&lt;add</span><span class="w"> </span><span class="na">input=</span><span class="s">"{REQUEST_FILENAME}"</span><span class="w"> </span><span class="na">matchType=</span><span class="s">"IsFile"</span><span class="w"> </span><span class="na">negate=</span><span class="s">"true"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="w">            </span><span class="nt">&lt;add</span><span class="w"> </span><span class="na">input=</span><span class="s">"{REQUEST_FILENAME}"</span><span class="w"> </span><span class="na">matchType=</span><span class="s">"IsDirectory"</span><span class="w"> </span><span class="na">negate=</span><span class="s">"true"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="w">          </span><span class="nt">&lt;/conditions&gt;</span>
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="w">          </span><span class="nt">&lt;action</span><span class="w"> </span><span class="na">type=</span><span class="s">"Rewrite"</span><span class="w"> </span><span class="na">url=</span><span class="s">"index.php"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="w">        </span><span class="nt">&lt;/rule&gt;</span>
+<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a><span class="w">      </span><span class="nt">&lt;/rules&gt;</span>
+<a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a><span class="w">    </span><span class="nt">&lt;/rewrite&gt;</span>
+<a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a><span class="w">  </span><span class="nt">&lt;/system.webServer&gt;</span>
+<a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a><span class="nt">&lt;/configuration&gt;</span>
+</code></pre></div>
+<h2 id="11-secure-the-site">11. Secure the site<a class="headerlink" href="#11-secure-the-site" title="Permanent link">&para;</a></h2>
+<h3 id="block-php-in-the-uploads-folder">Block PHP in the uploads folder<a class="headerlink" href="#block-php-in-the-uploads-folder" title="Permanent link">&para;</a></h3>
+<p>Visitors can request files from the uploads folder, so PHP must not run there. Create this file. If the <code>uploads</code> folder does not exist, create it first.</p>
+<div class="highlight"><span class="filename">C:\inetpub\wwwroot\wordpress\wp-content\uploads\web.config</span><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="cp">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="nt">&lt;configuration&gt;</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">  </span><span class="nt">&lt;system.webServer&gt;</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">    </span><span class="nt">&lt;security&gt;</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">      </span><span class="nt">&lt;requestFiltering&gt;</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">        </span><span class="nt">&lt;fileExtensions&gt;</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="w">          </span><span class="nt">&lt;add</span><span class="w"> </span><span class="na">fileExtension=</span><span class="s">".php"</span><span class="w"> </span><span class="na">allowed=</span><span class="s">"false"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w">        </span><span class="nt">&lt;/fileExtensions&gt;</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="w">      </span><span class="nt">&lt;/requestFiltering&gt;</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="w">    </span><span class="nt">&lt;/security&gt;</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="w">  </span><span class="nt">&lt;/system.webServer&gt;</span>
+<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="nt">&lt;/configuration&gt;</span>
+</code></pre></div>
+<figure>
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/68-uploads-web-config.png"><img alt="The uploads folder with the web.config file" loading="lazy" src="../../assets/images/wordpress/68-uploads-web-config.png" /></a>
+
+<figcaption>The web.config file is directly in the uploads folder and applies to all its subfolders.</figcaption>
+</figure>
+<h3 id="protect-wp-configphp">Protect wp-config.php<a class="headerlink" href="#protect-wp-configphp" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p>Open <code>wp-config.php</code> as administrator. Add this line above the comment that says "stop editing". It removes the theme and plugin code editors from the dashboard.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="x">define( 'DISALLOW_FILE_EDIT', true );</span>
+</code></pre></div>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/69-wp-config-line.png"><img alt="wp-config.php with the DISALLOW_FILE_EDIT line above the stop editing comment" loading="lazy" src="../../assets/images/wordpress/69-wp-config-line.png" /></a>
+<figcaption>The new line is between the two comments.</figcaption>
+</figure></p>
+</li>
+<li>
+<p>Make the file read-only for PHP.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">icacls</span> <span class="s2">"C:\inetpub\wwwroot\wordpress\wp-config.php"</span> <span class="p">/</span><span class="n">inheritance</span><span class="p">:</span><span class="nb">r </span><span class="p">/</span><span class="n">grant</span><span class="p">:</span><span class="nb">r </span><span class="s2">"BUILTIN\Administrators:F"</span> <span class="s2">"NT AUTHORITY\SYSTEM:F"</span> <span class="s2">"IIS AppPool\WordPress:R"</span>
+</code></pre></div>
+<p><figure markdown="span">
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/70-wp-config-permissions.png"><img alt="PowerShell output of the icacls command for wp-config.php with no failures" loading="lazy" src="../../assets/images/wordpress/70-wp-config-permissions.png" /></a>
+<figcaption>The application pool can now read the file but not change it.</figcaption>
+</figure></p>
+</li>
+</ol>
+<h3 id="add-https">Add HTTPS<a class="headerlink" href="#add-https" title="Permanent link">&para;</a></h3>
+<div class="admonition info">
+<p class="admonition-title">Not part of this build</p>
+<p>This procedure is from vendor documentation. The site in this build uses HTTP only. Use HTTPS for each site that other computers can open.</p>
+</div>
+<ol>
+<li>Get a certificate for the DNS name of the site. Use a public certificate authority for a public site, or an internal one for a lab.</li>
+<li>Import the certificate in IIS Manager under <strong>Server Certificates</strong>.</li>
+<li>Select the <strong>WordPress</strong> site, then <strong>Bindings</strong>, then <strong>Add</strong>. Set the type to <code>https</code>, the port to <code>443</code>, and select the certificate.</li>
+<li>In WordPress, go to <strong>Settings → General</strong>. Change the two site addresses to <code>https://</code>.</li>
+</ol>
+<h3 id="keep-the-server-current">Keep the server current<a class="headerlink" href="#keep-the-server-current" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Install updates for Windows, PHP, MySQL, WordPress, plugins, and themes.</li>
+<li>Delete plugins and themes that you do not use.</li>
+<li>Back up the <code>wordpress</code> schema and the <code>wp-content</code> folder, and test a restore.</li>
+</ul>
+<h2 id="12-validate-the-installation">12. Validate the installation<a class="headerlink" href="#12-validate-the-installation" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open the site in a browser</td>
+<td>The WordPress home page opens.</td>
+</tr>
+<tr>
+<td>Log in at <code>/wp-admin</code></td>
+<td>The dashboard opens.</td>
+</tr>
+<tr>
+<td>Go to <strong>Tools → Site Health</strong></td>
+<td>There are no critical issues.</td>
+</tr>
+<tr>
+<td>Upload an image in <strong>Media</strong></td>
+<td>The image shows in the library.</td>
+</tr>
+<tr>
+<td>Open a post at its permalink</td>
+<td>The post opens without a 404 error.</td>
+</tr>
+<tr>
+<td>Upload a <code>.php</code> file in <strong>Media</strong></td>
+<td>WordPress refuses the file type.</td>
+</tr>
+<tr>
+<td>Request a <code>.php</code> file in <code>/wp-content/uploads/</code></td>
+<td>IIS returns error 404.7.</td>
+</tr>
+<tr>
+<td>Request <code>/test.php</code></td>
+<td>The site returns a "not found" page.</td>
+</tr>
+<tr>
+<td>Connect to port 3306 from a different computer</td>
+<td>The connection fails.</td>
+</tr>
+</tbody>
+</table>
+<figure>
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/71-site-health.png"><img alt="Site Health page with the status Good and six recommended improvements" loading="lazy" src="../../assets/images/wordpress/71-site-health.png" /></a>
+
+<figcaption>Site Health shows no critical issues. One recommendation is for HTTPS, which is not part of this build.</figcaption>
+</figure>
+<figure>
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/72-php-upload-refused.png"><img alt="Upload Media page with the message that the file type of wp-activate.php is not allowed" loading="lazy" src="../../assets/images/wordpress/72-php-upload-refused.png" /></a>
+
+<figcaption>WordPress refuses a .php file. The 20 MB limit agrees with the value in php.ini.</figcaption>
+</figure>
+<figure>
+<a class="glightbox" data-type="image" href="../../assets/images/wordpress/73-php-request-blocked.png"><img alt="IIS error 404.7 for the address of wp-activate.php in the uploads folder" loading="lazy" src="../../assets/images/wordpress/73-php-request-blocked.png" /></a>
+
+<figcaption>The web.config file in the uploads folder blocks the .php file. For this test, copy a .php file into the folder, then delete it.</figcaption>
+</figure>
+<h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Probable cause</th>
+<th>Correction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTTP 500.0, "FastCGI process exited unexpectedly"</td>
+<td>The Visual C++ runtime is missing or has the wrong architecture.</td>
+<td>Install the x64 redistributable, then run <code>php -v</code>.</td>
+</tr>
+<tr>
+<td>HTTP 404.3 on a <code>.php</code> page</td>
+<td>The PHP handler mapping is missing.</td>
+<td>Do part 7 again.</td>
+</tr>
+<tr>
+<td>HTTP 403.14</td>
+<td><code>index.php</code> is not a default document.</td>
+<td>Add it in <strong>Default Document</strong>.</td>
+</tr>
+<tr>
+<td>"Your PHP installation appears to be missing the MySQL extension"</td>
+<td><code>mysqli</code> is not loaded.</td>
+<td>Check <code>extension_dir</code> and <code>extension=mysqli</code>, then run <code>iisreset</code>.</td>
+</tr>
+<tr>
+<td>"Error establishing a database connection"</td>
+<td>A value in <code>wp-config.php</code> is wrong, MySQL is stopped, or <code>wp_user</code> has no privileges on the <code>wordpress</code> schema.</td>
+<td>Check the values and the MySQL service (<code>MySQL84</code> by default). Then run the <code>REVOKE</code> and <code>GRANT</code> statements in part 5 again.</td>
+</tr>
+<tr>
+<td>WordPress asks for FTP data during an update</td>
+<td>PHP cannot write to the site folder.</td>
+<td>Do the permission step in part 8 again.</td>
+</tr>
+<tr>
+<td>Posts show 404, but the home page opens</td>
+<td>The rewrite rule or the URL Rewrite module is missing.</td>
+<td>Do part 10 again.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://www.php.net/manual/en/install.windows.iis.php">PHP manual: Installation with IIS for Windows</a></li>
+<li><a href="https://learn.microsoft.com/iis/configuration/system.webserver/fastcgi/">Microsoft: FastCGI handler mapping for PHP</a></li>
+<li><a href="https://learn.microsoft.com/iis/manage/configuring-security/ensure-security-isolation-for-web-sites">Microsoft: Security isolation for web sites</a></li>
+<li><a href="https://learn.microsoft.com/iis/manage/configuring-security/application-pool-identities">Microsoft: Application pool identities</a></li>
+<li><a href="https://wordpress.org/about/requirements/">WordPress: Requirements</a></li>
+<li><a href="https://make.wordpress.org/core/2026/11/23/wordpress-and-php-8-6/">WordPress: WordPress and PHP 8.6</a></li>
+<li><a href="https://make.wordpress.org/hosting/handbook/server-environment/">WordPress: Server environment</a></li>
+<li><a href="https://developer.wordpress.org/apis/wp-config-php/">WordPress: wp-config.php reference</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.4/en/mysql-configurator-workflow-server.html">MySQL 8.4: Server configuration with MySQL Configurator</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.4/en/windows-upgrading.html">MySQL 8.4: Upgrading MySQL on Windows</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.4/en/grant.html">MySQL 8.4: GRANT statement</a></li>
+<li><a href="https://blogs.oracle.com/mysql/introducing-mysql-workbench-26">Oracle: Introducing MySQL Workbench 26</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.4/en/windows-choosing-package.html">MySQL 8.4: Choosing an installation package for Windows</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../linksys-whw01-mesh/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Linksys WHW01 Mesh">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Linksys WHW01 Mesh
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/BryceA-IT" target="_blank" rel="noopener" title="BryceA-IT on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.path","navigation.tabs","navigation.top","search.highlight","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.3509a7a6.min.js"></script>
+      
+      
+    
+  </body>
+</html>

@@ -1,0 +1,336 @@
+/* ---------- Color ---------- */
+:root {
+  --lab-accent: #2f4be0;
+  --lab-line: #dfe2ec;
+  --lab-panel: #f5f6fa;
+  --lab-heading: #12152a;
+}
+
+[data-md-color-primary="custom"] {
+  --md-primary-fg-color: #2f4be0;
+  --md-primary-fg-color--light: #5b73f0;
+  --md-primary-fg-color--dark: #2238b4;
+  --md-typeset-a-color: var(--lab-accent);
+}
+
+[data-md-color-accent="custom"] {
+  --md-accent-fg-color: #2238b4;
+  --md-accent-fg-color--transparent: #2f4be014;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-hue: 232;
+  --lab-accent: #9fb0ff;
+  --lab-line: #2b3045;
+  --lab-panel: #191d2c;
+  --lab-heading: #f1f3fc;
+  --md-default-bg-color: #10131e;
+  --md-code-bg-color: #191d2c;
+}
+
+[data-md-color-scheme="slate"][data-md-color-primary="custom"] {
+  --md-primary-fg-color: #9fb0ff;
+  --md-typeset-a-color: var(--lab-accent);
+}
+
+[data-md-color-scheme="slate"][data-md-color-accent="custom"] {
+  --md-accent-fg-color: #c3cdff;
+  --md-accent-fg-color--transparent: #9fb0ff1f;
+}
+
+/* ---------- Typography ---------- */
+.md-typeset h1 {
+  color: var(--lab-heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.md-typeset :is(h2, h3) {
+  color: var(--lab-heading);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.md-typeset h2 {
+  margin-top: 2.4em;
+}
+
+.md-typeset ol > li::marker {
+  font-variant-numeric: proportional-nums;
+}
+
+/* ---------- Tables ---------- */
+.md-typeset table:not([class]) {
+  border: 1px solid var(--lab-line);
+  border-radius: 0.5rem;
+}
+
+.md-typeset table:not([class]) th {
+  background: var(--lab-panel);
+  font-weight: 700;
+}
+
+/* ---------- Screenshots ---------- */
+.md-typeset figure {
+  width: auto;
+  margin: 0.9em 0 1.4em;
+}
+
+.md-typeset figure img {
+  display: block;
+  margin: 0;
+  border: 1px solid var(--lab-line);
+  border-radius: 0.5rem;
+}
+
+.md-typeset figure figcaption {
+  max-width: none;
+  margin: 0.45em 0 0;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.68rem;
+  font-style: normal;
+  text-align: left;
+}
+
+.md-typeset img.ui-icon {
+  height: 1.3em;
+  padding: 0.05em;
+  border-radius: 0.15em;
+  background: #fff;
+  vertical-align: middle;
+}
+
+/* ---------- Data-path diagrams ---------- */
+.flow {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  margin: 1.4em 0;
+}
+
+.flow__node {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--lab-line);
+  border-radius: 0.5rem;
+  background: var(--lab-panel);
+  font-size: 0.68rem;
+  line-height: 1.4;
+}
+
+.flow__node b {
+  font-size: 0.74rem;
+}
+
+.flow__node span {
+  color: var(--md-default-fg-color--light);
+  overflow-wrap: anywhere;
+}
+
+.flow__node--key {
+  border-color: var(--lab-accent);
+}
+
+.flow__link {
+  display: flex;
+  flex: 0 0 1.5rem;
+  align-items: center;
+  justify-content: center;
+  color: var(--md-default-fg-color--light);
+  font-weight: 600;
+}
+
+.flow__link::before {
+  content: "\2192";
+}
+
+/* ---------- Project art ---------- */
+.art {
+  aspect-ratio: 16 / 9;
+  border-radius: 0.7rem;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.art--wordpress {
+  background-color: #5b78ff;
+  background-image: url("../images/art/wordpress.svg");
+}
+
+.art--mesh {
+  background-color: #ffb627;
+  background-image: url("../images/art/mesh.svg");
+}
+
+.art--lab {
+  background-color: #2fb58c;
+  background-image: url("../images/art/windows-lab.svg");
+}
+
+.md-typeset .tech {
+  margin: 0;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.68rem;
+}
+
+/* The heading link covers the whole project */
+:is(.work__item, .rows__item) {
+  position: relative;
+}
+
+.md-typeset :is(.work__item h3, .rows__item h2) {
+  margin: 0 0 0.35em;
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.md-typeset :is(.work__item h3, .rows__item h2) a:not(.headerlink) {
+  color: var(--lab-heading);
+  text-decoration: none;
+}
+
+.md-typeset :is(.work__item h3, .rows__item h2) a:not(.headerlink)::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.7rem;
+  content: "";
+}
+
+.md-typeset :is(.work__item h3, .rows__item h2) .headerlink {
+  display: none;
+}
+
+.md-typeset :is(.work__item, .rows__item):hover :is(h2, h3) a:not(.headerlink) {
+  color: var(--lab-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.md-typeset :is(.work__item, .rows__item) p {
+  margin: 0 0 0.5em;
+}
+
+/* ---------- Home page ---------- */
+.intro {
+  max-width: 36rem;
+  margin: 1.2rem 0 0;
+}
+
+.md-content .md-typeset .intro h1 {
+  margin: 0 0 0.6rem;
+  font-size: 2.3rem;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.md-typeset .intro .headerlink {
+  display: none;
+}
+
+.md-typeset .intro p {
+  text-wrap: balance;
+  margin: 0;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.work {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+
+.work .art {
+  height: 6.5rem;
+  margin-bottom: 0.8rem;
+  aspect-ratio: auto;
+  background-size: contain;
+}
+
+.md-typeset .skills .md-typeset__table {
+  display: block;
+}
+
+.md-typeset .skills table:not([class]) {
+  display: table;
+  width: 100%;
+}
+
+.md-typeset .skills td:first-child {
+  font-weight: 700;
+}
+
+/* ---------- Projects page ---------- */
+.rows__item {
+  display: grid;
+  grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
+  gap: 1.4rem;
+  align-items: center;
+  margin-top: 1.6rem;
+}
+
+@media screen and (max-width: 44.9375em) {
+  .flow {
+    flex-direction: column;
+  }
+
+  .flow__link {
+    flex-basis: 1.4rem;
+  }
+
+  .flow__link::before {
+    content: "\2193";
+  }
+
+  .work,
+  .rows__item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .work {
+    gap: 2rem;
+  }
+
+  .rows__item {
+    gap: 0.8rem;
+  }
+
+  .rows__item .art {
+    width: 9rem;
+  }
+
+  .rows__item {
+    margin-top: 2.2rem;
+  }
+
+  .md-content .md-typeset .intro h1 {
+    font-size: 2rem;
+  }
+
+  .md-typeset .skills :is(table, tbody, tr, td):not([class]) {
+    display: block;
+  }
+
+  .md-typeset .skills thead {
+    display: none;
+  }
+
+  .md-typeset .skills tr {
+    padding: 0.7rem 0.8rem;
+  }
+
+  .md-typeset .skills tr + tr {
+    border-top: 1px solid var(--lab-line);
+  }
+
+  .md-typeset .skills td:not([class]) {
+    padding: 0;
+    border: 0;
+  }
+}
