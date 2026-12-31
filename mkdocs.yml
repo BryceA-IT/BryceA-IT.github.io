@@ -17,4 +17,8 @@ nav:
       - Hyper-V Setup: LAB/Windows/HyperV-Environment-Setup.md
       - OPNsense Installation: LAB/Windows/Installing-OPNsense.md
       - Domain Controller: LAB/Windows/Installing-DomainController.md
-  - Network Configuration: network/topology.md
+markdown_extensions:
+  - admonition
+# Placeholder page: remove this entry and add the page to nav when it has content.
+exclude_docs: |
+  network/topology.md

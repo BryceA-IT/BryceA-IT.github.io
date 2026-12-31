@@ -10,8 +10,8 @@ OPNsense is deployed as the perimeter firewall and gateway for the lab. It provi
 - RAM: 3 GB
 - Storage: 40 GB
 - Network adapters:
-  - `NIC1`: `vSwitch-WAN`
-  - `NIC2`: `vSwitch-Prod`
+    - `NIC1`: `vSwitch-WAN`
+    - `NIC2`: `vSwitch-Prod`
 - Secure Boot: Disabled
 - TPM: Enabled
 
@@ -20,12 +20,15 @@ OPNsense is deployed as the perimeter firewall and gateway for the lab. It provi
 1. Boot the VM from the OPNsense ISO image.
 2. Assign the network interfaces manually when prompted.
 3. Log in to the installer using the default credentials:
-   - username: `installer`
-   - password: `opnsense`
+    - username: `installer`
+    - password: `opnsense`
 4. Complete the installation and set a secure root password.
 5. Configure the interface addresses:
-   - `WAN`: DHCP
-   - `LAN`: `10.0.0.1/24`
+    - `WAN`: DHCP
+    - `LAN`: `10.0.0.1/24`
+
+!!! warning "Subnet overlap"
+    The WAN and LAN interfaces must be in different subnets. If the upstream network that supplies the WAN address also uses `10.0.0.0/24`, change the lab LAN to a different subnet.
 
 ## Post-install configuration
 
@@ -35,6 +38,6 @@ OPNsense is deployed as the perimeter firewall and gateway for the lab. It provi
 
 ## Notes
 
-- Use the OPNsense web interface for firewall rule management and service monitoring.
+- Use the OPNsense web interface for firewall rule management and service monitoring. Open it at `https://10.0.0.1` from a VM connected to `vSwitch-Prod`. The Hyper-V host cannot reach this address through a private switch.
 - Confirm WAN connectivity before promoting internal services.
 

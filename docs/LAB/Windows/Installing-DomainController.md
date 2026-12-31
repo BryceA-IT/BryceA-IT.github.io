@@ -20,42 +20,52 @@ This server is configured as a Windows Server domain controller for the lab envi
 3. Configure the local Administrator password.
 4. Set the server hostname to `LAB-DC01`.
 5. Configure a static network address:
-   - IP address: `10.0.0.10`
-   - Subnet mask: `255.255.255.0`
-   - Default gateway: `10.0.0.1`
-   - Preferred DNS server: `10.0.0.10`
+    - IP address: `10.0.0.10`
+    - Subnet mask: `255.255.255.0`
+    - Default gateway: `10.0.0.1`
+    - Preferred DNS server: `10.0.0.10`
 
 ## Role and feature installation
 
 1. Install the following Windows Server roles and features:
-   - Active Directory Domain Services
-   - DNS Server
-   - DHCP Server
+    - Active Directory Domain Services
+    - DNS Server
+    - DHCP Server
 2. Reboot the server after the installation completes.
 3. Promote the server to a domain controller:
-   - Domain name: `fakeprod.local`
-   - Forest and domain functional level: `Windows Server 2025`
+    - Domain name: `fakeprod.local`
+    - Forest and domain functional level: `Windows Server 2025`
+
+!!! note "Domain name"
+    `fakeprod.local` is used for this lab only. Microsoft does not recommend unregistered suffixes such as `.local`. In production, use a subdomain of a registered domain, for example `corp.example.com`.
 
 ## DNS and DHCP configuration
 
 - Verify the DNS forward lookup zone for `fakeprod.local` was created automatically.
 - Create a reverse lookup zone for the `10.0.0.0/24` network.
+- Authorize the DHCP server in Active Directory. A domain-joined DHCP server does not lease addresses until it is authorized.
 - Configure a DHCP scope for the internal network:
-  - Scope name: `Prod`
-  - Address range: `10.0.0.1` to `10.0.0.254`
-  - Subnet mask: `255.255.255.0`
-  - Exclusions: `10.0.0.1` through `10.0.0.20`
+    - Scope name: `Prod`
+    - Address range: `10.0.0.1` to `10.0.0.254`
+    - Subnet mask: `255.255.255.0`
+    - Exclusions: `10.0.0.1` through `10.0.0.20`
+    - Option 003 (Router): `10.0.0.1`
+    - Option 006 (DNS Servers): `10.0.0.10`
+    - Option 015 (DNS Domain Name): `fakeprod.local`
 
 ## Administrative user
 
 - Create a domain user named `Bryce`.
 - Add the user to the following groups:
-  - `Administrators`
-  - `Domain Admins`
-  - `Enterprise Admins`
+    - `Administrators`
+    - `Domain Admins`
+    - `Enterprise Admins`
+
+!!! warning "Lab simplification"
+    Microsoft recommends that these groups contain no day-to-day user accounts. In production, use a standard account for daily work and a separate administrator account, and add members to `Enterprise Admins` only for the time that a task requires it.
 
 ## Post-installation notes
 
 - Disable DHCP on OPNsense once the domain controller is responsible for the internal DHCP scope.
-- Validate DNS resolution and Active Directory replication.
+- Validate DNS resolution. This lab has one domain controller, so there is no Active Directory replication to validate.
 - Confirm the domain controller can service internal clients on the production network.
