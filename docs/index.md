@@ -2,65 +2,66 @@
 hide:
   - navigation
   - toc
+  - path
 ---
 
-<div class="hero" markdown>
-<div markdown>
+<div class="intro" markdown>
 
 # Bryce's Homelab
 
-I build and document infrastructure at home: Windows Server, virtualization, firewalls, and wireless networks. Each project shows the configuration, the reasons for it, and its limits.
+Technical projects in Windows Server, virtualization, networking, and web hosting. Each write-up documents the design, the configuration, and the technical decisions.
 
-[See the projects](projects/index.md){ .md-button .md-button--primary }
-[Open the Windows lab](LAB/Windows/index.md){ .md-button }
-
-</div>
-<div class="rack"> <div class="rack__unit"><i></i><div><b>OPNsense</b><span>Perimeter firewall and gateway</span></div><code>10.0.0.1</code></div> <div class="rack__unit"><i></i><div><b>LAB-DC01</b><span>Active Directory, DNS, DHCP</span></div><code>10.0.0.10</code></div> <div class="rack__unit rack__unit--web"><i></i><div><b>WordPress server</b><span>IIS, PHP, MySQL</span></div><code>Windows Server</code></div> <div class="rack__unit rack__unit--mesh"><i></i><div><b>node-1, node-2, node-3</b><span>Encrypted 802.11s mesh</span></div><code>OpenWrt</code></div></div>
 </div>
 
 ## Projects
 
-<div class="grid cards" markdown>
+<div class="work" markdown>
 
--   :material-web:{ .lg .middle } **WordPress on Windows Server**
+<div class="work__item" markdown>
+<div class="art art--lab"></div>
 
-    ---
+### [Windows lab](LAB/Windows/index.md)
 
-    A WordPress stack on IIS with PHP through FastCGI and a local MySQL database. The guide includes 27 screenshots.
+A segmented Hyper-V network with an OPNsense perimeter firewall and a Windows Server domain controller.
 
-    `IIS` `PHP` `MySQL` `FastCGI`
-
-    [:octicons-arrow-right-24: Read the guide](projects/wordpress-windows-server.md)
-
--   :material-access-point-network:{ .lg .middle } **Linksys WHW01 mesh**
-
-    ---
-
-    Three end-of-life access points, reclaimed with OpenWrt and connected through an encrypted 802.11s mesh.
-
-    `OpenWrt` `802.11s` `WPA3` `802.11r`
-
-    [:octicons-arrow-right-24: Read the project](projects/linksys-whw01-mesh.md)
-
--   :material-server-security:{ .lg .middle } **Windows lab**
-
-    ---
-
-    A segmented Hyper-V lab with an OPNsense perimeter firewall and a Windows Server domain controller.
-
-    `Hyper-V` `OPNsense` `AD DS` `DNS` `DHCP`
-
-    [:octicons-arrow-right-24: Open the lab](LAB/Windows/index.md)
+<p class="tech">Hyper-V, OPNsense, AD DS, DNS, DHCP</p>
 
 </div>
 
-## Skills shown here
+<div class="work__item" markdown>
+<div class="art art--mesh"></div>
 
-| Area | Work on this site |
-| --- | --- |
-| Windows Server | Role installation, Active Directory, DNS, DHCP, IIS |
-| Web and database | PHP through FastCGI, MySQL accounts and schemas, WordPress |
-| Networking | WAN and LAN segmentation, 802.11s mesh, client roaming, IP planning |
-| Security | Firewall placement, WPA3, least-privilege accounts, file permissions |
+### [Linksys WHW01 mesh](projects/linksys-whw01-mesh.md)
 
-Found an error? Open an [issue on GitHub](https://github.com/BryceA-IT/BryceA-IT.github.io/issues).
+Three end-of-life access points, rebuilt with OpenWrt as an encrypted wireless mesh with client roaming.
+
+<p class="tech">OpenWrt, 802.11s, WPA3, 802.11r</p>
+
+</div>
+
+<div class="work__item" markdown>
+<div class="art art--wordpress"></div>
+
+### [WordPress on Windows Server](projects/wordpress-windows-server.md)
+
+A deployment guide for WordPress on IIS, with PHP through FastCGI and a local MySQL database.
+
+<p class="tech">IIS, PHP, MySQL, FastCGI</p>
+
+</div>
+
+</div>
+
+## Technical skills
+
+<div class="skills" markdown>
+
+| Area | Work shown | Project |
+| --- | --- | --- |
+| Windows Server | Active Directory forest and domain, DNS zones, DHCP scope and options, IIS role | [Domain controller](LAB/Windows/Installing-DomainController.md), [WordPress](projects/wordpress-windows-server.md) |
+| Virtualization | Hyper-V virtual machines, external and private virtual switches | [Hyper-V setup](LAB/Windows/HyperV-Environment-Setup.md) |
+| Networking | WAN and LAN segmentation, IP addressing, 802.11s mesh backhaul, 802.11r roaming | [OPNsense](LAB/Windows/Installing-OPNsense.md), [Mesh](projects/linksys-whw01-mesh.md) |
+| Security | Perimeter firewall placement, network isolation, WPA3-SAE encryption | [OPNsense](LAB/Windows/Installing-OPNsense.md), [Mesh](projects/linksys-whw01-mesh.md) |
+| Web and database | PHP and MySQL installation on Windows, database schema and privileges | [WordPress](projects/wordpress-windows-server.md) |
+
+</div>
