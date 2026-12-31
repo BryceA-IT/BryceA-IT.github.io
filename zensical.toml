@@ -1,7 +1,7 @@
 [project]
 site_name = "Bryce's Homelab"
 site_url = "https://brycea-it.github.io/"
-site_description = "Free-time IT projects by Bryce: WordPress on Windows Server and IIS, an OpenWrt 802.11s mesh, and a Hyper-V lab with OPNsense and Active Directory."
+site_description = "Technical projects by Bryce in Windows Server, virtualization, networking, and web hosting, with the design and configuration steps for each."
 repo_url = "https://github.com/BryceA-IT/BryceA-IT.github.io"
 repo_name = "BryceA-IT.github.io"
 extra_css = ["assets/stylesheets/extra.css"]
@@ -9,14 +9,14 @@ nav = [
   { "Home" = "index.md" },
   { "Projects" = [
     "projects/index.md",
-    { "WordPress on Windows Server" = "projects/wordpress-windows-server.md" },
+    { "Windows Lab" = [
+      "LAB/Windows/index.md",
+      { "Hyper-V Setup" = "LAB/Windows/HyperV-Environment-Setup.md" },
+      { "OPNsense Installation" = "LAB/Windows/Installing-OPNsense.md" },
+      { "Domain Controller" = "LAB/Windows/Installing-DomainController.md" },
+    ] },
     { "Linksys WHW01 Mesh" = "projects/linksys-whw01-mesh.md" },
-  ] },
-  { "Windows Lab" = [
-    "LAB/Windows/index.md",
-    { "Hyper-V Setup" = "LAB/Windows/HyperV-Environment-Setup.md" },
-    { "OPNsense Installation" = "LAB/Windows/Installing-OPNsense.md" },
-    { "Domain Controller" = "LAB/Windows/Installing-DomainController.md" },
+    { "WordPress on Windows Server" = "projects/wordpress-windows-server.md" },
   ] },
 ]
 
@@ -34,7 +34,6 @@ features = [
   "navigation.instant",
   "navigation.instant.prefetch",
   "navigation.path",
-  "navigation.sections",
   "navigation.tabs",
   "navigation.top",
   "search.highlight",

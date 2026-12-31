@@ -5,19 +5,19 @@ hide:
 
 # Projects
 
-Each project is independent. Select one to read how it was built.
+Each write-up gives the design and the full configuration steps.
 
 <div class="rows" markdown>
 
 <div class="rows__item" markdown>
-<div class="art art--wordpress"></div>
+<div class="art art--lab"></div>
 <div markdown>
 
-## [WordPress on Windows Server](wordpress-windows-server.md)
+## [Windows lab](../LAB/Windows/index.md)
 
-IIS serves the site, PHP runs through FastCGI, and MySQL stores the content on the same server.
+Three guides build a virtual network on Hyper-V: the virtual switches, an OPNsense firewall, and a domain controller.
 
-<p class="tech">IIS, PHP, MySQL, FastCGI</p>
+<p class="tech">Hyper-V, OPNsense, AD DS, DNS, DHCP</p>
 
 </div>
 </div>
@@ -36,14 +36,14 @@ OpenWrt replaces unsupported vendor firmware on three access points and adds WPA
 </div>
 
 <div class="rows__item" markdown>
-<div class="art art--lab"></div>
+<div class="art art--wordpress"></div>
 <div markdown>
 
-## [Windows lab](../LAB/Windows/index.md)
+## [WordPress on Windows Server](wordpress-windows-server.md)
 
-Three guides build a virtual network on Hyper-V: the virtual switches, an OPNsense firewall, and a domain controller.
+IIS serves the site, PHP runs through FastCGI, and MySQL stores the content on the same server.
 
-<p class="tech">Hyper-V, OPNsense, AD DS, DNS, DHCP</p>
+<p class="tech">IIS, PHP, MySQL, FastCGI</p>
 
 </div>
 </div>

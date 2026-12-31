@@ -9,64 +9,59 @@ hide:
 
 # Bryce's Homelab
 
-IT projects that I work on in my free time. Each one is independent and has its own build notes.
+Technical projects in Windows Server, virtualization, networking, and web hosting. Each write-up documents the design, the configuration, and the technical decisions.
 
 </div>
+
+## Projects
 
 <div class="work" markdown>
 
-<div class="work__item work__item--wide" markdown>
-<div class="art art--wordpress"></div>
-<div class="work__text" markdown>
-
-## [WordPress on Windows Server](projects/wordpress-windows-server.md)
-
-A WordPress site on IIS, with PHP through FastCGI and a MySQL database. The guide has 27 screenshots.
-
-<p class="tech">IIS, PHP, MySQL, FastCGI</p>
-
-</div>
-</div>
-
-<div class="work__item" markdown>
-<div class="art art--mesh"></div>
-<div class="work__text" markdown>
-
-## [Linksys WHW01 mesh](projects/linksys-whw01-mesh.md)
-
-Three end-of-life access points, put back to use with OpenWrt and an encrypted wireless mesh.
-
-<p class="tech">OpenWrt, 802.11s, WPA3, 802.11r</p>
-
-</div>
-</div>
-
 <div class="work__item" markdown>
 <div class="art art--lab"></div>
-<div class="work__text" markdown>
 
-## [Windows lab](LAB/Windows/index.md)
+### [Windows lab](LAB/Windows/index.md)
 
-A virtual network on Hyper-V to practice firewall setup and Active Directory.
+A segmented Hyper-V network with an OPNsense perimeter firewall and a Windows Server domain controller.
 
 <p class="tech">Hyper-V, OPNsense, AD DS, DNS, DHCP</p>
 
 </div>
+
+<div class="work__item" markdown>
+<div class="art art--mesh"></div>
+
+### [Linksys WHW01 mesh](projects/linksys-whw01-mesh.md)
+
+Three end-of-life access points, rebuilt with OpenWrt as an encrypted wireless mesh with client roaming.
+
+<p class="tech">OpenWrt, 802.11s, WPA3, 802.11r</p>
+
+</div>
+
+<div class="work__item" markdown>
+<div class="art art--wordpress"></div>
+
+### [WordPress on Windows Server](projects/wordpress-windows-server.md)
+
+A deployment guide for WordPress on IIS, with PHP through FastCGI and a local MySQL database.
+
+<p class="tech">IIS, PHP, MySQL, FastCGI</p>
+
 </div>
 
 </div>
 
-## Go to a topic
+## Technical skills
 
-<div class="topics" markdown>
+<div class="skills" markdown>
 
-- [Connect PHP to IIS](projects/wordpress-windows-server.md#7-connect-php-to-iis)
-- [Secure a WordPress site](projects/wordpress-windows-server.md#11-secure-the-site)
-- [Configure an 802.11s mesh](projects/linksys-whw01-mesh.md#configuring-the-wireless-mesh)
-- [Create Hyper-V virtual switches](LAB/Windows/HyperV-Environment-Setup.md)
-- [Install an OPNsense firewall](LAB/Windows/Installing-OPNsense.md)
-- [Set up Active Directory, DNS, and DHCP](LAB/Windows/Installing-DomainController.md)
+| Area | Work shown | Project |
+| --- | --- | --- |
+| Windows Server | Active Directory forest and domain, DNS zones, DHCP scope and options, IIS role | [Domain controller](LAB/Windows/Installing-DomainController.md), [WordPress](projects/wordpress-windows-server.md) |
+| Virtualization | Hyper-V virtual machines, external and private virtual switches | [Hyper-V setup](LAB/Windows/HyperV-Environment-Setup.md) |
+| Networking | WAN and LAN segmentation, IP addressing, 802.11s mesh backhaul, 802.11r roaming | [OPNsense](LAB/Windows/Installing-OPNsense.md), [Mesh](projects/linksys-whw01-mesh.md) |
+| Security | Perimeter firewall placement, network isolation, WPA3-SAE encryption | [OPNsense](LAB/Windows/Installing-OPNsense.md), [Mesh](projects/linksys-whw01-mesh.md) |
+| Web and database | PHP and MySQL installation on Windows, database schema and privileges | [WordPress](projects/wordpress-windows-server.md) |
 
 </div>
-
-Found an error? Open an [issue on GitHub](https://github.com/BryceA-IT/BryceA-IT.github.io/issues).
