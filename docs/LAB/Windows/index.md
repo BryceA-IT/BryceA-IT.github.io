@@ -1,6 +1,18 @@
-# Windows LAB Environment Overview
+# Windows Lab Overview
 
 This documentation describes a lab-scale Windows infrastructure deployed on Hyper-V. It is designed to demonstrate network segmentation, firewall management, and Active Directory domain services in a professional lab environment.
+
+<div class="flow" role="img" aria-label="Data path: the internet connects to vSwitch-WAN, then OPNsense, then vSwitch-Prod, then the domain controller LAB-DC01.">
+<div class="flow__node"><b>Internet</b><span>Host physical NIC</span></div>
+<div class="flow__link"></div>
+<div class="flow__node"><b>vSwitch-WAN</b><span>External switch</span></div>
+<div class="flow__link"></div>
+<div class="flow__node flow__node--key"><b>OPNsense</b><span>10.0.0.1</span></div>
+<div class="flow__link"></div>
+<div class="flow__node"><b>vSwitch-Prod</b><span>Private switch, 10.0.0.0/24</span></div>
+<div class="flow__link"></div>
+<div class="flow__node flow__node--key"><b>LAB-DC01</b><span>10.0.0.10</span></div>
+</div>
 
 ## Objectives
 

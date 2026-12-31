@@ -6,9 +6,21 @@ This project documents reclaiming three Linksys WHW01-V1 (Velop Dual-Band) acces
 
 ## Hardware and Software Specifications
 
-- **Devices:** 3x Linksys WHW01-V1 (Velop Dual-Band)
-- **Stock Firmware:** Linksys factory image (1.1.13.202617)
-- **Target Firmware:** OpenWrt 25.12.5 (Latest release at time of install)
+| Item | Value |
+| --- | --- |
+| Devices | 3x Linksys WHW01-V1 (Velop Dual-Band) |
+| Stock firmware | Linksys factory image (1.1.13.202617) |
+| Target firmware | OpenWrt 25.12.5 (latest release at time of install) |
+
+<div class="flow" role="img" aria-label="Data path: the internet connects to node-1, which connects through the 802.11s mesh to node-2 and node-3, which serve the wireless clients.">
+<div class="flow__node"><b>Internet</b><span>WAN on ETH2</span></div>
+<div class="flow__link"></div>
+<div class="flow__node flow__node--key"><b>node-1</b><span>Parent: gateway, DHCP</span></div>
+<div class="flow__link"></div>
+<div class="flow__node flow__node--key"><b>node-2, node-3</b><span>Children: 802.11s, WPA3-SAE</span></div>
+<div class="flow__link"></div>
+<div class="flow__node"><b>Clients</b><span>2.4GHz and 5GHz, 802.11r</span></div>
+</div>
 
 ## Current Software Limitations (Stock)
 
@@ -30,35 +42,35 @@ This project documents reclaiming three Linksys WHW01-V1 (Velop Dual-Band) acces
 3. In the Linksys GUI, navigate to "connectivity" settings and click "CA" at the bottom of the page. (This will give you the ability to select a manual update file)
 4. Upload the OpenWrt image.
 5. After the system updates, access the OpenWrt GUI through 192.168.1.1.
-6. Login to OpenWrt (username = root, password = blank).
-7. Navigate to System -> Administration and set a strong root password. (OpenWrt has no root password until one is set)
+6. Log in to OpenWrt (username = root, password = blank).
+7. Navigate to **System → Administration** and set a strong root password. (OpenWrt has no root password until one is set)
 
 ### OpenWrt Interface Configurations
 
-1. Navigate to Network -> Interfaces
+1. Navigate to **Network → Interfaces**
     - Create a new interface called "wan" and assign it to "ETH2" (ETH2 is the top ethernet port)
     - Edit the "lan" interface
         - Set a static IPv4 address for each node (e.g., 10.0.0.1/24 for node-1, 10.0.0.2/24 for node-2, 10.0.0.3/24 for node-3)
         - Parent node: Set IPv4 (e.g., 10.0.0.1/24) and Enable DHCP
         - Child nodes: Set IPv4 (e.g., 10.0.0.2/24), set the Gateway and DNS to parent node IP, and Disable DHCP
-2. Navigate to Network -> Devices
+2. Navigate to **Network → Devices**
     - Configure "br-lan" and remove "ETH2" from the bridge ports
 
     !!! note
         The WAN connection must now be connected to "ETH2".
 
-3. Navigate to System -> Software
+3. Navigate to **System → Software**
     - Select Actions: Update lists...
     - Remove "wpad-basic-mbedtls" (This package must be removed as it lacks 802.11s mesh support)
     - Install "wpad-mesh-openssl"
-4. Navigate to System -> System
+4. Navigate to **System → System**
     - Set unique hostnames for each node (e.g., node-1, node-2, node-3)
     - Set the local timezone
 5. Reboot the devices
 
 ### Configuring the Wireless Mesh
 
-1. Navigate to Network -> Wireless
+1. Navigate to **Network → Wireless**
 2. Add a new 5GHz interface
     - Set Operating frequency. (Both the channel and width must be statically set)
     - Change mode to "802.11s"
@@ -74,35 +86,37 @@ Setting up the client-facing wireless networks follows a similar procedure. All 
 
 Under the 2.4GHz and 5GHz radios, click Add and set these values:
 
-- Channel/Width: Select statically (Note: 5GHz AP must be on the same channel as the mesh due to the lack of a dedicated backhaul radio)
-- Mode: Access Point
-- ESSID: Wireless_Name (e.g., OpenWrt)
-- Network: lan
-- Encryption: WPA3-SAE
-- Key: [WiFi-Password]
-- 802.11r Fast Transition: Enabled
+| Setting | Value |
+| --- | --- |
+| Channel/Width | Select statically. The 5GHz AP must be on the same channel as the mesh, because there is no dedicated backhaul radio. |
+| Mode | Access Point |
+| ESSID | Wireless_Name (e.g., OpenWrt) |
+| Network | lan |
+| Encryption | WPA3-SAE |
+| Key | [WiFi-Password] |
+| 802.11r Fast Transition | Enabled |
 
 ## Performance Analysis
 
- During testing the max throughput observed was ~250Mbps. This represents a best case scenario as testing was done with only one device connected to the network. As devices on the network increases, the shared 5GHz radio will become overwhelmed and be a bottleneck. Latency and throughput would be affected as a result. 
+ During testing the max throughput observed was ~250Mbps. This represents a best case scenario as testing was done with only one device connected to the network. As devices on the network increases, the shared 5GHz radio will become overwhelmed and be a bottleneck. Latency and throughput would be affected as a result.
 
 ## Operational Drawbacks
 
-1. **Decentralized Management:**  Every configuration change must be done to all nodes manually and identically. Any slight variation in network or wireless settings will break the mesh topology. The addition of a centralized controller or automation system would greatly increase the usability of the system. 
+1. **Decentralized Management:**  Every configuration change must be done to all nodes manually and identically. Any slight variation in network or wireless settings will break the mesh topology. The addition of a centralized controller or automation system would greatly increase the usability of the system.
 
-2. **Channel Constraints/Interference:** The Linksys WHW01-V1 is only a dual band system. All 5GHz traffic (mesh backhaul and access) must use the same channel. Due to OpenWrt 802.11s requiring statically assigned channels rather than dynamic selection, this setup is susceptible to co-channel interference especially in congested wireless environments. 
+2. **Channel Constraints/Interference:** The Linksys WHW01-V1 is only a dual band system. All 5GHz traffic (mesh backhaul and access) must use the same channel. Due to OpenWrt 802.11s requiring statically assigned channels rather than dynamic selection, this setup is susceptible to co-channel interference especially in congested wireless environments.
 
 3. **Half-Duplex Operation:** The mesh backhaul and client AP both operate over the singular 5GHz radio. To support this, the radio must alternate between receiving data from a client and transmitting data to the parent node. This configuration halves the available throughput for mesh connected devices.
 
 ## Future Configurations
 
-1. **VLANs:** Enabling 802.1Q VLANs instead of having a flat layer-2 network would greatly improve the security by isolating trusted devices from untrusted devices such as IoT. 
+1. **VLANs:** Enabling 802.1Q VLANs instead of having a flat layer-2 network would greatly improve the security by isolating trusted devices from untrusted devices such as IoT.
 
-2. **Advanced Firewall Policies:** While the default NAT firewall rules in OpenWrt allow for network connectivity, creating granular rules based on VLAN, device type, etc would continue to restrict exposure to critical home lab systems. 
+2. **Advanced Firewall Policies:** While the default NAT firewall rules in OpenWrt allow for network connectivity, creating granular rules based on VLAN, device type, etc would continue to restrict exposure to critical home lab systems.
 
-3. **Centralized Management:** Using automation such as Ansible would allow for greater ease of use for this mesh setup. 
+3. **Centralized Management:** Using automation such as Ansible would allow for greater ease of use for this mesh setup.
 
-4. **VPNs:** Integrating WireGuard or OpenVPN would allow for secure out-of-band management and remote access to my internal resources. 
+4. **VPNs:** Integrating WireGuard or OpenVPN would allow for secure out-of-band management and remote access to my internal resources.
 
 ## Conclusion
 
@@ -112,4 +126,3 @@ Replacing the stock Linksys firmware with OpenWrt revived unsupported hardware, 
 
 - OpenWrt device page: <https://openwrt.org/toh/linksys/whw01_v1>
 - Linksys initial setup (vendor): <https://support.linksys.com/kb/article/58-en/>
- 
