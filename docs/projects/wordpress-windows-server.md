@@ -15,23 +15,27 @@ This guide installs WordPress on one Windows Server. Internet Information Servic
 </div>
 
 !!! info "Status of this project"
-    This guide records a complete build on Windows Server 2025. Some screenshots in parts 1, 2, 4, 5, and 6 are from an earlier installation. They can show older version numbers and a different server name, but the steps are the same. The HTTPS procedure in part 11 is not part of this build.
+    This guide records a complete build on Windows Server 2025. The build started with MySQL 8.0.46 and was then upgraded to MySQL 8.4.13. Part 4 gives the steps for a new MySQL 8.4 installation, so two of its windows are from MySQL 8.0.
+
+    Some screenshots in parts 1, 2, and 6 are from an earlier installation. They can show older version numbers and a different server name, but the steps are the same. The HTTPS procedure in part 11 is not part of this build.
 
     Select a screenshot to enlarge it.
 
 ## 1. Prerequisites
 
-You need a Windows Server with the desktop experience, an administrator account, and an internet connection. Download these four packages before you start.
+You need a Windows Server with the desktop experience, an administrator account, and an internet connection. Download these six packages before you start.
 
 | Package | Version in this build | Download |
 | --- | --- | --- |
 | WordPress | 7.2 | [wordpress.org/download](https://wordpress.org/download/) |
-| MySQL Installer | MySQL Server 8.0.46, MySQL Workbench 8.0.47 | [dev.mysql.com/downloads/installer](https://dev.mysql.com/downloads/installer/) |
+| MySQL Server, Windows x64 MSI | 8.4.13 | [dev.mysql.com/downloads/mysql/8.4](https://dev.mysql.com/downloads/mysql/8.4.html) |
+| MySQL Workbench, Windows x64 MSI | 26.10.0.1 | [dev.mysql.com/downloads/workbench](https://dev.mysql.com/downloads/workbench/) |
 | PHP, x64 Non Thread Safe, Zip | 8.6.1 | [php.net/downloads](https://www.php.net/downloads.php) |
 | Visual C++ Redistributable, x64 | 14.52.37025 | [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170) |
+| IIS URL Rewrite Module, x64 | 2.1 | [iis.net/downloads](https://www.iis.net/downloads/microsoft/url-rewrite) |
 
 !!! warning "Check the versions before a new build"
-    - **MySQL:** MySQL 8.0 reached end of life in April 2026 and gets no more security updates. For a new build, the WordPress hosting team recommends MySQL 8.4. MySQL 8.4 does not use MySQL Installer. It uses an MSI package with MySQL Configurator, so the windows in part 4 will look different.
+    - **MySQL:** Use MySQL 8.4, which is a long-term support version. Do not start a new build with MySQL 8.0. It reached end of life in April 2026 and gets no more security updates.
     - **PHP:** PHP 8.6 needs WordPress 7.2 or later. Earlier WordPress versions do not support it.
 
 ??? note "Screenshots of the download pages"
@@ -43,17 +47,12 @@ You need a Windows Server with the desktop experience, an administrator account,
     </figure>
 
     <figure markdown="span">
-    ![MySQL Installer 8.0.41 download page with a web installer and a full installer](../assets/images/wordpress/02-mysql-installer-download.png){ loading=lazy }
-    <figcaption>MySQL: the 352.2 MB package contains all the products. The 2.1 MB package downloads them during the installation.</figcaption>
-    </figure>
-
-    <figure markdown="span">
-    ![PHP 8.4.4 download page with the VS17 x64 Non Thread Safe Zip link](../assets/images/wordpress/03-php-nts-download.png){ loading=lazy }
+    ![PHP 8.4.4 download page with the VS17 x64 Non Thread Safe Zip link](../assets/images/wordpress/02-php-nts-download.png){ loading=lazy }
     <figcaption>PHP: select the Zip file under "x64 Non Thread Safe". IIS with FastCGI uses the Non Thread Safe build.</figcaption>
     </figure>
 
     <figure markdown="span">
-    ![Table of Visual C++ Redistributable downloads for ARM64, X86, and X64](../assets/images/wordpress/04-vc-redist-download.png){ loading=lazy }
+    ![Table of Visual C++ Redistributable downloads for ARM64, X86, and X64](../assets/images/wordpress/03-vc-redist-download.png){ loading=lazy }
     <figcaption>Visual C++ Redistributable: select the X64 link, because the PHP build is x64.</figcaption>
     </figure>
 
@@ -62,28 +61,28 @@ You need a Windows Server with the desktop experience, an administrator account,
 1. Open **Server Manager**.
 
     <figure markdown="span">
-    ![Server Manager dashboard on the new server](../assets/images/wordpress/05-server-manager.png){ loading=lazy }
+    ![Server Manager dashboard on the new server](../assets/images/wordpress/04-server-manager.png){ loading=lazy }
     <figcaption>The Server Manager dashboard before the IIS role is installed.</figcaption>
     </figure>
 
 2. Select **Manage**, then **Add Roles and Features**.
 
     <figure markdown="span">
-    ![Manage menu open in Server Manager with Add Roles and Features at the top](../assets/images/wordpress/06-manage-menu.png){ loading=lazy }
+    ![Manage menu open in Server Manager with Add Roles and Features at the top](../assets/images/wordpress/05-manage-menu.png){ loading=lazy }
     <figcaption>The Manage menu is at the top right of Server Manager.</figcaption>
     </figure>
 
 3. On **Before you begin**, select **Next**.
 
     <figure markdown="span">
-    ![Before you begin page of the Add Roles and Features Wizard](../assets/images/wordpress/07-before-you-begin.png){ loading=lazy }
+    ![Before you begin page of the Add Roles and Features Wizard](../assets/images/wordpress/06-before-you-begin.png){ loading=lazy }
     <figcaption>Make sure that the server has a strong administrator password, a static IP address, and current updates.</figcaption>
     </figure>
 
 4. On **Installation Type**, keep **Role-based or feature-based installation** and select **Next**.
 
     <figure markdown="span">
-    ![Installation type page with Role-based or feature-based installation selected](../assets/images/wordpress/08-installation-type.png){ loading=lazy }
+    ![Installation type page with Role-based or feature-based installation selected](../assets/images/wordpress/07-installation-type.png){ loading=lazy }
     <figcaption>Role-based installation configures one server.</figcaption>
     </figure>
 
@@ -91,7 +90,7 @@ You need a Windows Server with the desktop experience, an administrator account,
 6. On **Server Roles**, select **Web Server (IIS)**. Select **Add Features** in the window that opens, then select **Next**.
 
     <figure markdown="span">
-    ![Server roles list that contains Web Server (IIS)](../assets/images/wordpress/09-server-roles.png){ loading=lazy }
+    ![Server roles list that contains Web Server (IIS)](../assets/images/wordpress/08-server-roles.png){ loading=lazy }
     <figcaption>Web Server (IIS) is near the bottom of the list.</figcaption>
     </figure>
 
@@ -110,19 +109,19 @@ You need a Windows Server with the desktop experience, an administrator account,
 9. Select **Next**. On **Confirmation**, select **Install**.
 
     <figure markdown="span">
-    ![Confirmation page that lists the selected IIS role services](../assets/images/wordpress/10-confirm-install.png){ loading=lazy }
+    ![Confirmation page that lists the selected IIS role services](../assets/images/wordpress/09-confirm-install.png){ loading=lazy }
     <figcaption>Compare the list with your selections before you install.</figcaption>
     </figure>
 
     <figure markdown="span">
-    ![Installation progress page that lists the Web Server role services and CGI](../assets/images/wordpress/11-install-progress.png){ loading=lazy }
+    ![Installation progress page that lists the Web Server role services and CGI](../assets/images/wordpress/10-install-progress.png){ loading=lazy }
     <figcaption>The installation is in progress. CGI is in the list under Application Development.</figcaption>
     </figure>
 
 10. When the installation is complete, open Microsoft Edge and go to `http://localhost`. The IIS welcome page opens.
 
     <figure markdown="span">
-    ![IIS welcome page open at localhost in Microsoft Edge](../assets/images/wordpress/12-iis-default-page.png){ loading=lazy }
+    ![IIS welcome page open at localhost in Microsoft Edge](../assets/images/wordpress/11-iis-default-page.png){ loading=lazy }
     <figcaption>This page confirms that IIS operates.</figcaption>
     </figure>
 
@@ -134,7 +133,7 @@ PHP for Windows and MySQL need this runtime. Install it before you install them.
 2. Accept the license terms and select **Install**.
 
     <figure markdown="span">
-    ![Visual C++ v14 Redistributable x64 installer, version 14.52.37025, with the license check box](../assets/images/wordpress/13-vc-redist-install.png){ loading=lazy }
+    ![Visual C++ v14 Redistributable x64 installer, version 14.52.37025, with the license check box](../assets/images/wordpress/12-vc-redist-install.png){ loading=lazy }
     <figcaption>The Install button becomes available after you accept the license terms.</figcaption>
     </figure>
 
@@ -142,157 +141,193 @@ PHP for Windows and MySQL need this runtime. Install it before you install them.
 
 ## 4. Install MySQL
 
-1. Run the MySQL Installer. Select **Custom**, then **Next**.
+The installation uses two packages. MySQL Server is the database, and MySQL Workbench is the tool that manages it.
+
+### Install MySQL Server
+
+1. Run the MySQL Server MSI file, for example `mysql-8.4.13-winx64.msi`. Select **Next**. If the license page opens, accept the terms and select **Next**.
 
     <figure markdown="span">
-    ![MySQL Installer setup type page with Custom selected](../assets/images/wordpress/14-mysql-setup-type.png){ loading=lazy }
-    <figcaption>Custom installs only the products that you select.</figcaption>
+    ![Welcome page of the MySQL Server 8.4 Setup Wizard](../assets/images/wordpress/13-mysql-setup-welcome.png){ loading=lazy }
+    <figcaption>The setup wizard installs the server files.</figcaption>
     </figure>
 
-2. Select **MySQL Server** and move it to the right column with the arrow. Do the same for **MySQL Workbench**.
+2. Select **Typical**, then **Install**.
 
     <figure markdown="span">
-    ![MySQL Server 8.0.46 and MySQL Workbench 8.0.47 in the Products To Be Installed column](../assets/images/wordpress/15-mysql-select-products.png){ loading=lazy }
-    <figcaption>The two products are ready to install.</figcaption>
+    ![Choose Setup Type page with Typical, Custom, and Complete](../assets/images/wordpress/14-mysql-setup-type.png){ loading=lazy }
+    <figcaption>Typical includes all that WordPress needs.</figcaption>
     </figure>
 
-3. Select **Next**, then **Execute**. When the installation is complete, select **Next** until **Type and Networking** opens.
-4. Set **Config Type** to **Server Computer**. Set the firewall option as shown in the note, then select **Next**.
+3. Keep **Run MySQL Configurator** selected, then select **Finish**.
+
+    <figure markdown="span">
+    ![Last page of the MySQL Server Setup Wizard with Run MySQL Configurator selected](../assets/images/wordpress/15-mysql-setup-complete.png){ loading=lazy }
+    <figcaption>MySQL Server does not start until MySQL Configurator is complete.</figcaption>
+    </figure>
+
+### Configure MySQL Server
+
+1. On **Welcome**, select **Next**. If **Data Directory** opens, keep the default folder and select **Next**.
+
+    <figure markdown="span">
+    ![Welcome page of MySQL Configurator for MySQL Server 8.4.13](../assets/images/wordpress/16-configurator-welcome.png){ loading=lazy }
+    <figcaption>MySQL Configurator starts after the setup wizard. You can also start it from the Start menu.</figcaption>
+    </figure>
+
+2. On **Type and Networking**, set **Config Type** to **Server Computer**. Set the firewall option as shown in the note, then select **Next**.
 
     !!! note "Is MySQL on the same server as WordPress?"
         - **Same server (this guide):** Clear **Open Windows Firewall ports for network access**. WordPress connects through `localhost`, so other computers do not need access to MySQL.
-        - **Different servers:** Keep the option selected. Then change the firewall rule so that only the WordPress server can connect. In step 7, set **Host** to the address of the WordPress server, not `localhost`.
+        - **Different servers:** Keep the option selected. Then change the firewall rule so that only the WordPress server can connect. In part 5, use the address of the WordPress server for `wp_user`, not `localhost`.
 
     <figure markdown="span">
-    ![Type and Networking page with Server Computer selected and the firewall option clear](../assets/images/wordpress/16-mysql-type-and-networking.png){ loading=lazy }
+    ![Type and Networking page with Server Computer selected and the firewall option clear](../assets/images/wordpress/17-mysql-type-and-networking.png){ loading=lazy }
     <figcaption>The firewall option is clear, because MySQL and WordPress are on the same server.</figcaption>
     </figure>
 
-5. On **Authentication Method**, keep the recommended option and select **Next**.
-6. On **Accounts and Roles**, set a strong root password. Keep it in a password manager.
+3. On **Accounts and Roles**, set a strong root password. Keep it in a password manager, then select **Next**.
 
     <figure markdown="span">
-    ![Accounts and Roles page with empty root password fields and the Add User button](../assets/images/wordpress/17-mysql-accounts-and-roles.png){ loading=lazy }
-    <figcaption>The root password is at the top. The Add User button is on the right.</figcaption>
+    ![Accounts and Roles page with empty root password fields](../assets/images/wordpress/18-mysql-accounts-and-roles.png){ loading=lazy }
+    <figcaption>Do not add a user here. Part 5 creates the account for WordPress with only the necessary privileges.</figcaption>
     </figure>
 
-7. Select **Add User**. Set these values for the WordPress account, then select **OK**.
-
-    | Field | Value |
-    | --- | --- |
-    | User Name | `wp_user` |
-    | Host | `localhost` |
-    | Role | `DB Admin`. Part 5 removes this role. |
-    | Password | A strong, unique password |
+4. On **Windows Service**, keep the default values, then select **Next**. The default service name is `MySQL84`.
+5. On **Server File Permissions**, keep the first option, then select **Next**.
 
     <figure markdown="span">
-    ![MySQL User Account window for the account wp_user](../assets/images/wordpress/18-mysql-user-account.png){ loading=lazy }
-    <figcaption>Set Host to localhost, not All Hosts (%). WordPress connects from the same server.</figcaption>
+    ![Server File Permissions page with full access for the service account and the administrators group only](../assets/images/wordpress/19-server-file-permissions.png){ loading=lazy }
+    <figcaption>The first option prevents access to the database files by other users.</figcaption>
     </figure>
 
-8. Select **Next** until **Apply Configuration** opens, then select **Execute**.
-9. Select **Finish**, then **Next**, then **Finish**. MySQL Workbench starts.
+6. On **Sample Databases**, keep all the options clear, then select **Next**. WordPress does not use them.
+7. On **Apply Configuration**, select **Execute**. When all the steps are complete, select **Next**.
+8. On **Configuration Complete**, select **Finish**.
+
+    <figure markdown="span">
+    ![Configuration Complete page of MySQL Configurator](../assets/images/wordpress/20-configuration-complete.png){ loading=lazy }
+    <figcaption>MySQL Server now operates as a Windows service.</figcaption>
+    </figure>
+
+### Install MySQL Workbench
+
+1. Run the MySQL Workbench MSI file. Select **Next**.
+
+    <figure markdown="span">
+    ![Welcome page of the MySQL Workbench Setup Wizard](../assets/images/wordpress/21-workbench-setup-welcome.png){ loading=lazy }
+    <figcaption>MySQL Workbench has its own setup wizard.</figcaption>
+    </figure>
+
+2. On **Installation Scope**, select who can use MySQL Workbench, then select **Next**.
+
+    <figure markdown="span">
+    ![Installation Scope page with the option for the current user selected](../assets/images/wordpress/22-workbench-setup-scope.png){ loading=lazy }
+    <figcaption>The first option is sufficient if only one administrator manages the database.</figcaption>
+    </figure>
+
+3. Select **Install**.
+
+    <figure markdown="span">
+    ![Ready to install MySQL Workbench page](../assets/images/wordpress/23-workbench-setup-ready.png){ loading=lazy }
+    <figcaption>Select Back if you must change the installation scope.</figcaption>
+    </figure>
+
+4. Keep **Run MySQL Workbench** selected, then select **Finish**.
+
+    <figure markdown="span">
+    ![Last page of the MySQL Workbench Setup Wizard with Run MySQL Workbench selected](../assets/images/wordpress/24-workbench-setup-complete.png){ loading=lazy }
+    <figcaption>MySQL Workbench opens after you select Finish.</figcaption>
+    </figure>
+
+??? example "Upgrade a MySQL 8.0 server to MySQL 8.4"
+    Use this procedure if the server already has MySQL 8.0. This build used it to go from 8.0.46 to 8.4.13. The upgrade keeps the databases and the accounts.
+
+    1. Make sure that the MySQL 8.0 service operates. Make a backup of the server.
+    2. Do the steps in [Install MySQL Server](#install-mysql-server) with the MySQL 8.4 MSI file.
+    3. On **MySQL Server Installations**, select **Perform an in-place upgrade**. Enter the root password and select **Connect**. Make sure that **Version** shows the MySQL 8.0 server, then select **Next**.
+
+        <figure markdown="span">
+        ![MySQL Server Installations page with the in-place upgrade option selected](../assets/images/wordpress/25-upgrade-in-place.png){ loading=lazy }
+        <figcaption>This page opens only if MySQL Configurator finds a MySQL server.</figcaption>
+        </figure>
+
+    4. On **Backup Data**, select **Run a mysqldump backup prior to upgrade**, then select **Next**.
+
+        <figure markdown="span">
+        ![Backup Data page with the mysqldump backup option selected](../assets/images/wordpress/26-upgrade-backup.png){ loading=lazy }
+        <figcaption>The backup lets you restore the data if the upgrade fails.</figcaption>
+        </figure>
+
+    5. On **Server File Permissions**, keep the first option, then select **Next**.
+    6. On **Apply Configuration**, select **Execute**. Do not stop the procedure. MySQL Configurator removes MySQL 8.0 as the last step.
+
+        <figure markdown="span">
+        ![Apply Configuration page during the upgrade from MySQL 8.0.46 to 8.4.13](../assets/images/wordpress/27-upgrade-apply.png){ loading=lazy }
+        <figcaption>The upgrade of the system tables can take a long time.</figcaption>
+        </figure>
+
+    7. Select **Next**, then **Finish**. Open the WordPress site and make sure that it operates.
 
 ## 5. Create the WordPress database
 
-### Create the schema
+This part uses SQL statements for all the database steps. They give the same result in each version of MySQL Workbench and in the `mysql` command-line client.
 
-1. In MySQL Workbench, select the local instance.
+### Connect to MySQL
 
-    <figure markdown="span">
-    ![MySQL Workbench home page with the Local instance MySQL80 connection](../assets/images/wordpress/19-workbench-home.png){ loading=lazy }
-    <figcaption>The local connection uses port 3306.</figcaption>
-    </figure>
-
-2. Enter the root password.
+1. In MySQL Workbench, open the connection `root@localhost:3306` under **Database Connections**. If it is not there, create a connection to `localhost`, port `3306`, with the user `root`. Connections from MySQL Workbench 8.0 are in a folder of imported connections.
+2. Enter the root password from part 4, then select **OK**.
 
     <figure markdown="span">
-    ![Connect to MySQL Server window that asks for the root password](../assets/images/wordpress/20-workbench-password.png){ loading=lazy }
-    <figcaption>Use the root password from part 4.</figcaption>
+    ![MySQL Workbench window that asks for the password for root at localhost, port 3306](../assets/images/wordpress/28-workbench-root-password.png){ loading=lazy }
+    <figcaption>The connection uses the root account, because only an administrator can create databases and accounts.</figcaption>
     </figure>
 
-3. Select **Create a new schema** ![Icon of a database cylinder with a plus sign](../assets/images/wordpress/21-create-schema-icon.png){ .ui-icon .off-glb } in the toolbar.
-4. Set the name to `wordpress`. Set the character set to `utf8mb4`, then select **Apply**.
+### Create the database and the account
 
-    <figure markdown="span">
-    ![New schema page in MySQL Workbench with the name wordpress and the character set utf8mb4](../assets/images/wordpress/22-new-schema.png){ loading=lazy }
-    <figcaption>Keep the default collation.</figcaption>
-    </figure>
+!!! warning "Do not use root for WordPress"
+    Root controls every database on the server. If an attacker gets the password from `wp-config.php`, an account with rights to one schema limits the damage.
 
-5. In **Apply SQL Script to Database**, select **Apply**, then **Finish**.
+1. Open an SQL editor tab in the connection and copy these statements into it.
 
-    <figure markdown="span">
-    ![Apply SQL Script to Database window with the statement CREATE SCHEMA wordpress DEFAULT CHARACTER SET utf8mb4](../assets/images/wordpress/23-apply-sql-script.png){ loading=lazy }
-    <figcaption>Make sure that the statement contains the name wordpress and the character set utf8mb4.</figcaption>
-    </figure>
-
-### Set the account privileges
-
-!!! warning "Do not use root or an administrator role for WordPress"
-    Root and the `DB Admin` role control every database on the server. If an attacker gets the password from `wp-config.php`, an account with rights to one schema limits the damage.
-
-1. In the **Management** section, select **Users and Privileges**.
-
-    <figure markdown="span">
-    ![Management menu in MySQL Workbench with Users and Privileges](../assets/images/wordpress/24-management-menu.png){ loading=lazy }
-    <figcaption>If you do not see this menu, select the Administration tab in the left panel.</figcaption>
-    </figure>
-
-2. Select `wp_user` in the list. Make sure that **Limit to Hosts Matching** is `localhost`.
-
-    <figure markdown="span">
-    ![Login tab for the account wp_user with the host localhost](../assets/images/wordpress/25-wp-user-account.png){ loading=lazy }
-    <figcaption>The account can connect only from this server. If wp_user is not in the list, select Add Account and create it with these values.</figcaption>
-    </figure>
-
-3. Open the **Administrative Roles** tab. The `DB Admin` role from part 4 gives `wp_user` all the global privileges.
-
-    <figure markdown="span">
-    ![Administrative Roles tab for wp_user with all roles and global privileges selected](../assets/images/wordpress/26-admin-roles-set.png){ loading=lazy }
-    <figcaption>Before the change: wp_user can control the full MySQL server.</figcaption>
-    </figure>
-
-4. Select **Revoke All Privileges** and confirm.
-
-    <figure markdown="span">
-    ![Administrative Roles tab for wp_user with no roles and no global privileges selected](../assets/images/wordpress/27-admin-roles-clear.png){ loading=lazy }
-    <figcaption>After the change: wp_user has no global privileges.</figcaption>
-    </figure>
-
-    !!! warning "Continue with the next steps"
-        `wp_user` cannot open the database now. WordPress needs the privileges on the `wordpress` schema that the next two steps give. **Revoke All Privileges** also removes schema privileges, so if you use it again later, do the next two steps again.
-
-5. Open the **Schema Privileges** tab and select **Add Entry**. Select **Selected schema**, select `wordpress`, then select **OK**.
-
-    <figure markdown="span">
-    ![New Schema Privilege Definition window with the wordpress schema selected](../assets/images/wordpress/28-select-schema.png){ loading=lazy }
-    <figcaption>The privileges apply to this schema only. The first line of your window shows the account that you selected, wp_user.</figcaption>
-    </figure>
-
-6. Select **Select "ALL"**, then **Apply**. Keep **GRANT OPTION** clear.
-
-    <figure markdown="span">
-    ![Schema Privileges tab for wp_user with all rights on the wordpress schema except GRANT OPTION](../assets/images/wordpress/29-schema-privileges-granted.png){ loading=lazy }
-    <figcaption>The result: wp_user has all rights on the wordpress schema, without GRANT OPTION.</figcaption>
-    </figure>
-
-7. Open a query tab and make sure that no global privileges remain.
-
-    ```sql
-    SHOW GRANTS FOR 'wp_user'@'localhost';
-    ```
-
-    The result must have only two lines: `GRANT USAGE ON *.*`, which gives no privileges, and `GRANT ALL PRIVILEGES` on `wordpress`. WordPress needs no other privileges.
-
-??? example "The same result with SQL"
-    Use these statements if you did not create `wp_user` in part 4. Run them as root in a Workbench query tab. Replace the password first.
-
-    ```sql
+    ```sql title="Create the database and the account"
     CREATE DATABASE IF NOT EXISTS wordpress CHARACTER SET utf8mb4;
-    CREATE USER 'wp_user'@'localhost' IDENTIFIED BY 'replace-with-a-strong-password';
+    CREATE USER IF NOT EXISTS 'wp_user'@'localhost' IDENTIFIED BY 'replace-with-a-strong-password';
+    REVOKE ALL PRIVILEGES, GRANT OPTION FROM 'wp_user'@'localhost';
     GRANT ALL PRIVILEGES ON wordpress.* TO 'wp_user'@'localhost';
-    SHOW GRANTS FOR 'wp_user'@'localhost';
     ```
+
+2. Replace `replace-with-a-strong-password` with a strong, unique password. Do not use the characters `'` or `\` in it.
+3. Select **Run**, or press ++ctrl+enter++, to run all the statements.
+
+    <figure markdown="span">
+    ![SQL editor in MySQL Workbench with the Run menu open and Run Script at the top](../assets/images/wordpress/29-workbench-run-script.png){ loading=lazy }
+    <figcaption>Run Script runs all the statements. Run Current Statement runs only the statement at the cursor.</figcaption>
+    </figure>
+
+| Statement | Purpose |
+| --- | --- |
+| `CREATE DATABASE` | Creates the `wordpress` schema with the character set that WordPress uses. |
+| `CREATE USER` | Creates `wp_user`. The `localhost` value permits connections from this server only. If the account exists, this statement does not change its password. |
+| `REVOKE` | Removes all privileges that the account already has, for example an administrator role. It has no effect on a new account. |
+| `GRANT` | Gives all privileges on the `wordpress` schema only. WordPress does not operate without this statement. |
+
+!!! note "Keep the sequence"
+    `REVOKE` also removes the privileges on the `wordpress` schema. Always run `GRANT` after it.
+
+### Check the result
+
+Replace the text in the SQL editor with these statements, then select **Run** again.
+
+```sql title="Check the database and the account"
+SHOW CREATE DATABASE wordpress;
+SHOW GRANTS FOR 'wp_user'@'localhost';
+```
+
+| Statement | Expected result |
+| --- | --- |
+| `SHOW CREATE DATABASE` | The result contains `CHARACTER SET utf8mb4`. |
+| `SHOW GRANTS` | There are only two lines: `GRANT USAGE ON *.*`, which gives no privileges, and `GRANT ALL PRIVILEGES` on `wordpress`. |
 
 ## 6. Install PHP
 
@@ -617,7 +652,7 @@ icacls "C:\php\tmp" /grant "IIS AppPool\WordPress:(OI)(CI)M"
     | --- | --- |
     | Database Name | `wordpress` |
     | Username | `wp_user` |
-    | Password | The `wp_user` password from part 4 |
+    | Password | The `wp_user` password from part 5 |
     | Database Host | `localhost` |
     | Table Prefix | `wp_` |
 
@@ -651,7 +686,7 @@ icacls "C:\php\tmp" /grant "IIS AppPool\WordPress:(OI)(CI)M"
 
 Permalinks give posts readable addresses, for example `/sample-post/`. IIS needs the URL Rewrite module for this.
 
-1. Install [URL Rewrite](https://www.iis.net/downloads/microsoft/url-rewrite) from Microsoft, then close and open IIS Manager again.
+1. Run the URL Rewrite installer from part 1, then close and open IIS Manager again.
 
     <figure markdown="span">
     ![License page of the IIS URL Rewrite Module 2 installer](../assets/images/wordpress/65-url-rewrite-license.png){ loading=lazy }
@@ -775,8 +810,8 @@ Visitors can request files from the uploads folder, so PHP must not run there. C
 | Connect to port 3306 from a different computer | The connection fails. |
 
 <figure markdown="span">
-![Site Health page with the status Good and seven recommended improvements](../assets/images/wordpress/71-site-health.png){ loading=lazy }
-<figcaption>Site Health shows no critical issues. Two of the recommendations are for HTTPS and for the older MySQL version.</figcaption>
+![Site Health page with the status Good and six recommended improvements](../assets/images/wordpress/71-site-health.png){ loading=lazy }
+<figcaption>Site Health shows no critical issues. One recommendation is for HTTPS, which is not part of this build.</figcaption>
 </figure>
 
 <figure markdown="span">
@@ -797,7 +832,7 @@ Visitors can request files from the uploads folder, so PHP must not run there. C
 | HTTP 404.3 on a `.php` page | The PHP handler mapping is missing. | Do part 7 again. |
 | HTTP 403.14 | `index.php` is not a default document. | Add it in **Default Document**. |
 | "Your PHP installation appears to be missing the MySQL extension" | `mysqli` is not loaded. | Check `extension_dir` and `extension=mysqli`, then run `iisreset`. |
-| "Error establishing a database connection" | A value in `wp-config.php` is wrong, MySQL is stopped, or `wp_user` has no privileges on the `wordpress` schema. | Check the values and the `MySQL80` service. Then do the schema privilege steps in part 5 again. |
+| "Error establishing a database connection" | A value in `wp-config.php` is wrong, MySQL is stopped, or `wp_user` has no privileges on the `wordpress` schema. | Check the values and the MySQL service (`MySQL84` by default). Then run the `REVOKE` and `GRANT` statements in part 5 again. |
 | WordPress asks for FTP data during an update | PHP cannot write to the site folder. | Do the permission step in part 8 again. |
 | Posts show 404, but the home page opens | The rewrite rule or the URL Rewrite module is missing. | Do part 10 again. |
 
@@ -811,6 +846,8 @@ Visitors can request files from the uploads folder, so PHP must not run there. C
 - [WordPress: WordPress and PHP 8.6](https://make.wordpress.org/core/2026/11/23/wordpress-and-php-8-6/)
 - [WordPress: Server environment](https://make.wordpress.org/hosting/handbook/server-environment/)
 - [WordPress: wp-config.php reference](https://developer.wordpress.org/apis/wp-config-php/)
-- [MySQL Installer: Accounts and roles](https://dev.mysql.com/doc/mysql-installer/en/server-accounts-roles.html)
-- [MySQL Workbench: Users and privileges](https://dev.mysql.com/doc/workbench/en/wb-mysql-connections-navigator-management-users-and-privileges.html)
+- [MySQL 8.4: Server configuration with MySQL Configurator](https://dev.mysql.com/doc/refman/8.4/en/mysql-configurator-workflow-server.html)
+- [MySQL 8.4: Upgrading MySQL on Windows](https://dev.mysql.com/doc/refman/8.4/en/windows-upgrading.html)
+- [MySQL 8.4: GRANT statement](https://dev.mysql.com/doc/refman/8.4/en/grant.html)
+- [Oracle: Introducing MySQL Workbench 26](https://blogs.oracle.com/mysql/introducing-mysql-workbench-26)
 - [MySQL 8.4: Choosing an installation package for Windows](https://dev.mysql.com/doc/refman/8.4/en/windows-choosing-package.html)
